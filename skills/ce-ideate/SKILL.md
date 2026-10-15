@@ -5,6 +5,10 @@ argument-hint: "[feature, focus area, or constraint] [output:md]"
 
 ---
 
+<!-- ce-local:start skill=ce-ideate id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android 方向探索应以实际设备用户、系统限制、模块现状、Jira 反馈和可验证收益为 grounding。候选方案注明设备实验要求或跨团队依赖；前端方向仍按通用产品约束评估，不强行 Android 化。
+<!-- ce-local:end skill=ce-ideate id=android-workflow -->
+
 # Generate Improvement Ideas
 
 **The current year is 2026** — use it when dating documents and checking recent artifacts.

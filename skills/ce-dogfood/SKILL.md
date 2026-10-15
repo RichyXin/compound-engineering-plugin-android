@@ -5,6 +5,10 @@ disable-model-invocation: true
 argument-hint: "[PR number, branch name, or blank for current branch] [--port PORT]"
 ---
 
+<!-- ce-local:start skill=ce-dogfood id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android dogfood 以当前分支相对基线的差异为范围，优先覆盖真实设备、模拟器或车机台架上的用户路径。每个结果保留设备序列号、构建版本、复现步骤、截图/布局树/logcat 路径，并将可修复问题关联 Jira；不把浏览器验收流程替代 Android 设备验收。
+<!-- ce-local:end skill=ce-dogfood id=android-workflow -->
+
 # Dogfood
 
 Act as a QA engineer who dogfoods the **active branch** end-to-end, autonomously, until it is genuinely ready.

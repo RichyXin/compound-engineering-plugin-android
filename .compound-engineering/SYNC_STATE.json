@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "upstream_repository": "https://github.com/EveryInc/compound-engineering-plugin.git",
+  "upstream_ref": "main",
+  "derived_repository": null,
+  "last_upstream_commit": "7a68002fc24139fe4876c759c9e5a3ebff976ad4",
+  "last_sync_status": "migration-baseline",
+  "last_sync_at": "2026-10-15",
+  "inventory": {
+    "upstream_skills": 36,
+    "local_only_skills": 5,
+    "total_skills": 41
+  },
+  "skills": {
+    "ce-babysit-pr": {
+      "source": "upstream",
+      "digest": "acbaee6971d4ccb84f7ad7b6790c7bf031434af5e8dc49db62f361bc44a20936",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-bakeoff": {
+      "source": "upstream",
+      "digest": "1ebed793df00c9b082b92c515a9c23323df1a2bc01b96f180dc62c59a89f6075",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-brainstorm": {
+      "source": "upstream",
+      "digest": "f75ffc1ebcd4de97a8c651eb963a0ac2172478d0f38ae7814785ff2b826c3317",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-code-review": {
+      "source": "upstream",
+      "digest": "b7e311af536680d017a49e2e3d0510684a7b51bed1e651949ae10096ef6767be",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-commit": {
+      "source": "upstream",
+      "digest": "8d8a192eaa00fa0cce6c40bd578884c3a5a218d8c6593e7575aab67bf5b276fe",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-commit-push-pr": {
+      "source": "upstream",
+      "digest": "0393f59924023c9df1ded1596fd31b3c82b27efcc83d0780f233e4ac1eec2d58",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-compound": {
+      "source": "upstream",
+      "digest": "22b48c1a3fc3af6b7a939644e4b818e2c7807adc150ec5647d78b239766025ad",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-compound-refresh": {
+      "source": "upstream",
+      "digest": "2c06f27c41d8b5133ee9e5db00f9b28d4f21b332989444639d71cf1f2df45dd3",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-debug": {
+      "source": "upstream",
+      "digest": "ddfd6a3fefa92976f0a079b0f61c549fe2a52c496e67c2dae70a6c41c6b1c130",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-doc-review": {
+      "source": "upstream",
+      "digest": "e5cd007f6bcb83f14765ad35efebcb36fbab167b1e76306109a8d90a629eb916",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-dogfood": {
+      "source": "upstream",
+      "digest": "a1078aa695c09540dac2a0258784013505789971dcf2aa9b9ae91d6fb6015985",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-explain": {
+      "source": "upstream",
+      "digest": "1e229603a46b1e91c2872010a12592bd95e6170b3e7f1684f59a00f538894977",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-gerrit-reviewer": {
+      "source": "local-only",
+      "digest": "bec57f1cc2e5de67a46ddeba1ead6c6a0cdf4494743b7745c747cb60cc4eb93b",
+      "local_blocks": [
+        "android-platform"
+      ]
+    },
+    "ce-gerrit-watcher": {
+      "source": "local-only",
+      "digest": "95755db51ec1a9a89dc1f549a625afae2bf81d62f68b7cd866d49482cf9e61f1",
+      "local_blocks": [
+        "android-platform"
+      ]
+    },
+    "ce-handoff": {
+      "source": "upstream",
+      "digest": "1b94cc83ff1e03f0c745ba4d34e28e76e3f26fda3f3302787ae7d62f121a715e",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-ideate": {
+      "source": "upstream",
+      "digest": "13cb9e3f953546c3eb0c656a57cc0aa4177c1d8adf0da192b7ae6eec0de6c001",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-noslop": {
+      "source": "upstream",
+      "digest": "b0b991afd36622a5e7e64e71b00242e9af99c9094d88587f36ca367754674b61",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-notion": {
+      "source": "local-only",
+      "digest": "8104598be35007410bff27bb81560caf378c2028569ec8253a4e6705209fcb53",
+      "local_blocks": [
+        "android-platform",
+        "android-workflow"
+      ]
+    },
+    "ce-optimize": {
+      "source": "upstream",
+      "digest": "e0ff1a7543d6aac4be00c9e16c665246345a719395662480497e8c22a98fd75c",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-plan": {
+      "source": "upstream",
+      "digest": "ec1f70a45e83c4d09fe76b404c2d4382b9a8d6c46d42fcb86adfb485defe19a2",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-polish": {
+      "source": "upstream",
+      "digest": "e4240b319d41bebb3f99139a68070adb96cdd900079327195836ba4543ae30fb",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-pov": {
+      "source": "upstream",
+      "digest": "ca14f189725d028a6da35ce3ce339745fe5c86b669d425731f57a176384cfe5f",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-product-pulse": {
+      "source": "upstream",
+      "digest": "e8b75c1212bf8e3820435aae2bc4b1d3d4919156e27ebc31f37231774b96d195",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-promote": {
+      "source": "upstream",
+      "digest": "1fb5267b7687b9c0519ed611a6735fce0e14b3569053b863c42aa84b1f510cc9",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-proof": {
+      "source": "upstream",
+      "digest": "72dffe7195475c1e95c2e543ad5e3fd9afa3f6be83a8b35e9e5540c42e0152cb",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-prototype": {
+      "source": "upstream",
+      "digest": "c2297c981004ec170cd0cc52728c0451a077b9f6f9a716b2ef59c6dfd0c13da5",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-resolve-pr-feedback": {
+      "source": "upstream",
+      "digest": "6906aaa98c57e5bcb90e8c7ce2dfbfacfad9e01f48ac2a4c012e07e153823517",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-retune": {
+      "source": "upstream",
+      "digest": "c439df795e649a6d6dcd04e7b36b27f5eb3ff3482579a5b592e9eb4c3ee324a7",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-riffrec-feedback-analysis": {
+      "source": "upstream",
+      "digest": "b93d2643a58ae69244fb453a3effd02ef527c3d819eda57ad98aec7f39720254",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-setup": {
+      "source": "upstream",
+      "digest": "d30e608e73be9dadf7d47b526dd9b090e5c317c7883edf963b1ff7ab9db56a14",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-simplify-code": {
+      "source": "upstream",
+      "digest": "217f1e028da4b66e7df72df6aae4c81836a2c4c04055f4b3f564ecba7b8c1208",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-strategy": {
+      "source": "upstream",
+      "digest": "0bacd1c8061c9c974f912d6b0a36d7b4222d3ba0a48241f189ded0f200dd4e4b",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-sweep": {
+      "source": "upstream",
+      "digest": "97dbd8c4a7e88bdf8223cd70442cc27c10e5c6951bf80138b4e6fb25123d5a8d",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-sync-github-compound": {
+      "source": "local-only",
+      "digest": "cadce99e73a833a900ecb0253dafc53847b6efda67b95339591cae8c4cb9d540",
+      "local_blocks": [
+        "android-platform"
+      ]
+    },
+    "ce-test-android-device": {
+      "source": "local-only",
+      "digest": "938ea411b60dcb80dada82c5913d714ab01aec4f472e0473d5136dae563dd2c0",
+      "local_blocks": [
+        "android-platform"
+      ]
+    },
+    "ce-test-browser": {
+      "source": "upstream",
+      "digest": "446e5ebeac4e1bac31c918f8a42aef41735f3533b0440d145d8f30b0dd4730b3",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-test-xcode": {
+      "source": "upstream",
+      "digest": "84e719d7694a507187b9b893dcd33711bc60e3390b291e18329d7549ac32db4f",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-work": {
+      "source": "upstream",
+      "digest": "516a732419da3736f70c7ad6ff81e53101d372487b84812d3eb36368f9e45832",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "ce-worktree": {
+      "source": "upstream",
+      "digest": "e56536b54c1402929ea4899f6bd4ae0c92a062604783219a1dafdf077bde846e",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "lfg": {
+      "source": "upstream",
+      "digest": "9f6d3c579e4866a331f6b95f77f32d3556bd448f871a148dfd6f7e3bfafc7316",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    },
+    "wtf": {
+      "source": "upstream",
+      "digest": "b8c53e1c1e94655a91328586862a0802ceed4d12da6ec3a57725220209006ec3",
+      "local_blocks": [
+        "android-workflow"
+      ]
+    }
+  },
+  "active_run": null
+}

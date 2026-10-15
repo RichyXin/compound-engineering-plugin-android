@@ -4,6 +4,10 @@ description: "Optimize a named target with a measured loop: attribute a workload
 argument-hint: "[path to optimization spec YAML, or describe the optimization goal]"
 ---
 
+<!-- ce-local:start skill=ce-optimize id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+优化 Android 工作流或 skill 时以可测量目标为准，例如诊断耗时、构建耗时、设备验证覆盖率、Jira 回填完整度或 review 误报率。使用真实的证据，未验证的收益不得写成结论。
+<!-- ce-local:end skill=ce-optimize id=android-workflow -->
+
 # Optimize a measurable target
 
 **Outcome:** confirmed improvements to the named target live on an `optimize/<spec-name>` branch, with a disk log. The user takes over at wrap-up.

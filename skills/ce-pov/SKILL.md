@@ -4,6 +4,10 @@ description: "Judge a supplied subject against the project's evidence and constr
 argument-hint: "[question, document, or approaches] [cross-check] — or bare"
 ---
 
+<!-- ce-local:start skill=ce-pov id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+评估技术或流程时结合 Android 设备覆盖、系统权限、构建/发布成本和团队可维护性给出明确判断。结论区分事实、推断和待验证项，不因前端经验直接推断 Android 行为。
+<!-- ce-local:end skill=ce-pov id=android-workflow -->
+
 # Form a Point of View
 
 Produce a decisive, project-grounded point of view in the subject's own shape: a **graded verdict** on an external-adoption question, a **holistic take** on a document, or a **position** on a supplied approach set. The subject is whatever this skill was invoked with, in the prompt or the conversation. Stay read-only while forming and reconciling the POV. You are done when the POV is delivered with its attribution and required disclosure, or when an explicit blocker is returned. Use `ce-bakeoff` to develop competing solutions, `ce-ideate` to explore opportunities, or `ce-brainstorm` to establish goals. **The year is 2026**, for source recency.

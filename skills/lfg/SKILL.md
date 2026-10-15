@@ -4,6 +4,10 @@ description: "Take a request all the way to done, hands-off, through the right C
 argument-hint: "[feature, bug, issue reference, or plan path; optionally assign planning and/or implementation to a model or harness]"
 ---
 
+<!-- ce-local:start skill=lfg id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android 端到端流水线顺序为计划、实现、简化、代码评审、设备验证、本地提交、Gerrit 推送和 Jira 回填。每一步都必须消费真实证据；没有设备或构建证据时停在验证门禁，不得用“命令已运行”或 Jira 状态代替结果。
+<!-- ce-local:end skill=lfg id=android-workflow -->
+
 **Outcome.** The request reaches the end state its shape calls for, produced by the Compound Engineering skill whose job that is, with everything unresolved recorded where the user will see it. Most requests end with that skill's result and no branch. A change to the code is the one shape with more steps of its own: it ends in an open pull request whose URL you hold, with CI decided, after being implemented, simplified, reviewed with the eligible findings applied and the rest recorded, any durable learning captured, committed, and pushed. Merging stays with the user unless they granted it for this run.
 
 **Work source.** On the routes that change the code, nothing is implemented without a work source verified this run, and only two things qualify: an implementation-ready plan, which `ce-work` implements; or a `fixed` return from `ce-debug`, where the fix is the implementation. The plan is one the session identifies, as `references/intake.md` defines. Never search the plans directory for a candidate or act on a file you discovered. Never plan from scratch over an existing plan.

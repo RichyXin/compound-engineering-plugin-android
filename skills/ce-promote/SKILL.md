@@ -5,6 +5,10 @@ disable-model-invocation: true
 argument-hint: "[optional: what shipped and/or channels, e.g. 'a tweet thread and a LinkedIn post']"
 ---
 
+<!-- ce-local:start skill=ce-promote id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+发布 Android 功能时说明支持的产品线/设备、版本或构建信息等。对外文案不暴露内部日志、Change URL 或敏感项目名；技术事实以验证记录为准。
+<!-- ce-local:end skill=ce-promote id=android-workflow -->
+
 # Promotion Copy
 
 Turn a feature that just shipped into copy-pasteable, user-facing announcement copy, right inside the engineering workflow — so the messaging doesn't wait for a separate marketing pass.

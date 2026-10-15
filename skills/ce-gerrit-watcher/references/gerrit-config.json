@@ -1,0 +1,21 @@
+{
+  "host": "",
+  "port": 29418,
+  "user": "",
+  "protocol": "ssh",
+  "ssh_config_source": "~/.ssh/config",
+  "web_url_prefix": "",
+  "query_templates": {
+    "incoming_reviews": "gerrit query status:open reviewer:self --current-patch-set --format JSON",
+    "outgoing_reviews": "gerrit query status:open owner:self --current-patch-set --format JSON",
+    "single_change": "gerrit query --current-patch-set --comments --format JSON change:<number>",
+    "change_detail": "gerrit query --current-patch-set --patch-sets --comments --format JSON change:<number>"
+  },
+  "incremental": { "summary_mode": "full" },
+  "cli_invocation": "ssh -p <port> <user>@<host> <query>",
+  "blacklist": { "description": "按调用方配置过滤的 Change 编号", "changes": [] },
+  "notes": [
+    "将当前项目的主机、用户、仓库映射和黑名单放在调用方 context pack 中。",
+    "完整摘要列表加 fingerprint 增量详情，避免只用 after: 漏掉旧 Change 的后续更新。"
+  ]
+}

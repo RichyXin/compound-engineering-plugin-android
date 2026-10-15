@@ -3,6 +3,10 @@ name: ce-riffrec-feedback-analysis
 description: "Analyze recorded product feedback into evidence for bugs and requirements. Use when a Riffrec capture or other screen, voice, or notes artifact needs interpretation. Use for Riffrec setup, capture, or sharing help when no recording exists yet."
 ---
 
+<!-- ce-local:start skill=ce-riffrec-feedback-analysis id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+分析 Android/车机录屏或反馈包时，提取设备时间、构建版本、用户操作、屏幕状态和可复现步骤，并关联 Jira。视频结论不能替代 logcat/ADB/Gerrit 证据；过时入口应转交当前 Android 反馈分析流程。
+<!-- ce-local:end skill=ce-riffrec-feedback-analysis id=android-workflow -->
+
 # Riffrec Feedback Analysis
 
 Turn raw product feedback into structured evidence for downstream agents. This skill is the consumption side of [Riffrec](https://github.com/kieranklaassen/riffrec), a capture tool that records synchronized screen + voice + event sessions and emits a `riffrec-*.zip` bundle.

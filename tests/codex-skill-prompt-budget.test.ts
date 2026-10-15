@@ -48,6 +48,12 @@ const AGENT_PLUGINS_SCHEMA_PREFIX = "https://agent-plugins.org/schemas/"
 const OVER_BUDGET = new Set([
   "ce-debug",
   "ce-explain",
+  // Migrated Android platform skills retain their complete operational playbooks.
+  "ce-gerrit-reviewer",
+  "ce-gerrit-watcher",
+  "ce-notion",
+  "ce-sync-github-compound",
+  "ce-test-android-device",
 ])
 
 const repoRoot = path.join(import.meta.dir, "..")

@@ -1,0 +1,159 @@
+schema_version: 1
+upstream:
+  repository: https://github.com/EveryInc/compound-engineering-plugin.git
+  ref: main
+derived:
+  repository: null
+  source_required: true
+context:
+  optional_pack: "$HOME/.agents/skills-repo/ford-monterey"
+  entrypoint: "CONTEXT.md"
+  ownership: external-project-context
+marker:
+  schema: ce-local/v1
+  start: '<!-- ce-local:start skill=<name> id=<ascii-id> anchor=<ascii-id> lang=zh-CN -->'
+  end: '<!-- ce-local:end skill=<name> id=<ascii-id> -->'
+local_adaptations:
+  preserve_prefixes:
+    - references/local/
+    - scripts/local/
+  preservation: "Files below these prefixes are copied from the current derived skill into the candidate; an upstream collision blocks sync."
+inventory:
+  baseline_upstream_skills: 36
+  local_only_skills:
+    - ce-gerrit-reviewer
+    - ce-gerrit-watcher
+    - ce-notion
+    - ce-sync-github-compound
+    - ce-test-android-device
+skills:
+  # The synchronizer fills the per-skill digest and local block index.
+  # Local-only skills remain in this repository and are never fetched from upstream.
+  generated: true
+skill_ownership:
+  ce-babysit-pr: upstream
+  ce-bakeoff: upstream
+  ce-brainstorm: upstream
+  ce-code-review: upstream
+  ce-commit: upstream
+  ce-commit-push-pr: upstream
+  ce-compound: upstream
+  ce-compound-refresh: upstream
+  ce-debug: upstream
+  ce-doc-review: upstream
+  ce-dogfood: upstream
+  ce-explain: upstream
+  ce-handoff: upstream
+  ce-ideate: upstream
+  ce-noslop: upstream
+  ce-optimize: upstream
+  ce-plan: upstream
+  ce-polish: upstream
+  ce-pov: upstream
+  ce-product-pulse: upstream
+  ce-promote: upstream
+  ce-proof: upstream
+  ce-prototype: upstream
+  ce-resolve-pr-feedback: upstream
+  ce-retune: upstream
+  ce-riffrec-feedback-analysis: upstream
+  ce-setup: upstream
+  ce-simplify-code: upstream
+  ce-strategy: upstream
+  ce-sweep: upstream
+  ce-test-browser: upstream
+  ce-test-xcode: upstream
+  ce-work: upstream
+  ce-worktree: upstream
+  lfg: upstream
+  wtf: upstream
+  ce-gerrit-reviewer: local-only
+  ce-gerrit-watcher: local-only
+  ce-notion: local-only
+  ce-sync-github-compound: local-only
+  ce-test-android-device: local-only
+local_blocks:
+  ce-babysit-pr:
+    - android-workflow
+  ce-bakeoff:
+    - android-workflow
+  ce-brainstorm:
+    - android-workflow
+  ce-code-review:
+    - android-workflow
+  ce-commit:
+    - android-workflow
+  ce-commit-push-pr:
+    - android-workflow
+  ce-compound:
+    - android-workflow
+  ce-compound-refresh:
+    - android-workflow
+  ce-debug:
+    - android-workflow
+  ce-doc-review:
+    - android-workflow
+  ce-dogfood:
+    - android-workflow
+  ce-explain:
+    - android-workflow
+  ce-handoff:
+    - android-workflow
+  ce-ideate:
+    - android-workflow
+  ce-noslop:
+    - android-workflow
+  ce-notion:
+    - android-workflow
+  ce-optimize:
+    - android-workflow
+  ce-plan:
+    - android-workflow
+  ce-polish:
+    - android-workflow
+  ce-pov:
+    - android-workflow
+  ce-product-pulse:
+    - android-workflow
+  ce-promote:
+    - android-workflow
+  ce-proof:
+    - android-workflow
+  ce-prototype:
+    - android-workflow
+  ce-resolve-pr-feedback:
+    - android-workflow
+  ce-retune:
+    - android-workflow
+  ce-riffrec-feedback-analysis:
+    - android-workflow
+  ce-setup:
+    - android-workflow
+  ce-simplify-code:
+    - android-workflow
+  ce-strategy:
+    - android-workflow
+  ce-sweep:
+    - android-workflow
+  ce-test-browser:
+    - android-workflow
+  ce-test-xcode:
+    - android-workflow
+  ce-work:
+    - android-workflow
+  ce-worktree:
+    - android-workflow
+  lfg:
+    - android-workflow
+  wtf:
+    - android-workflow
+  ce-gerrit-reviewer:
+    - android-platform
+  ce-gerrit-watcher:
+    - android-platform
+  ce-notion:
+    - android-platform
+  ce-sync-github-compound:
+    - android-platform
+  ce-test-android-device:
+    - android-platform

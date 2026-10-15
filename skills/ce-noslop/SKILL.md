@@ -4,6 +4,10 @@ description: "Rewrite, check, or draft prose so it carries no AI writing tells, 
 argument-hint: "[mode:author|edit|detect] [text, file path, or nothing]"
 ---
 
+<!-- ce-local:start skill=ce-noslop id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+涉及 Android、Jira、Gerrit 的对外说明，保留真实版本、Change、Patch Set、测试结果和残余风险；去掉模板化表述但不删除证据。中文新增内容使用简体中文，代码、命令、日志和专有名词原样保留。
+<!-- ce-local:end skill=ce-noslop id=android-workflow -->
+
 # Write without slop
 
 Prose that carries no AI tells and that a reader understands on the first read, with every fact the source stated still there. Both goals hold at once: text that is free of tells but still dense has failed, and text that is plain but changes how certain a claim is has failed.

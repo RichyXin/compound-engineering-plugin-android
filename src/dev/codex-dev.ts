@@ -47,6 +47,9 @@ export interface CodexDevContext {
   untrackedCount: number
   skillNames: string[]
   env: NodeJS.ProcessEnv
+  /** Configured personal fork used by remote mode; absent means fail closed. */
+  derivedRepository?: string
+  sourceRequired: boolean
 }
 
 export type LocalCollectionState =
@@ -87,6 +90,32 @@ export interface CodexDevStatus {
 const OFFICIAL_PLUGIN_ID = "compound-engineering@compound-engineering-plugin"
 const OFFICIAL_MARKETPLACE = "compound-engineering-plugin"
 const OFFICIAL_REPOSITORY = "https://github.com/EveryInc/compound-engineering-plugin"
+
+function normalizeRepository(value: string): string {
+  const normalized = value.trim().replace(/\.git\/?$/, "").replace(/\/$/, "")
+  if (!/^https?:\/\/[^\s]+$/.test(normalized) && !/^git@[^\s:]+:[^\s]+$/.test(normalized)) {
+    throw new Error(`Invalid derived repository URL: ${value}`)
+  }
+  return normalized
+}
+
+async function readDerivedRepository(repoRoot: string, env: NodeJS.ProcessEnv): Promise<{ repository?: string; required: boolean }> {
+  const configured = env.COMPOUND_ENGINEERING_DERIVED_REPOSITORY?.trim()
+  if (configured) return { repository: normalizeRepository(configured), required: true }
+  const manifestPath = path.join(repoRoot, ".compound-engineering", "upstream-sync.yaml")
+  try {
+    const manifest = await fs.readFile(manifestPath, "utf8")
+    const derived = manifest.match(/^derived:\s*\n((?:[ \t]+.*\n)*)/m)
+    if (derived && /^\s+source_required:\s*true\s*$/m.test(derived[0])) {
+      const repository = derived[0].match(/^\s+repository:\s*(.+)$/m)?.[1]?.trim()
+      if (!repository || repository === "null" || repository === "~") return { required: true }
+      return { repository: normalizeRepository(repository.replace(/^['"]|['"]$/g, "")), required: true }
+    }
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error
+  }
+  return { repository: OFFICIAL_REPOSITORY, required: false }
+}
 
 function trim(result: CommandResult): string {
   return result.stdout.trim()
@@ -209,6 +238,7 @@ export async function resolveCodexDevContext(
   const modifiedCount = lines.length - untrackedCount
 
   const codexHome = resolveHomePath(env.CODEX_HOME || path.join(home, ".codex"), home)
+  const source = await readDerivedRepository(repoRoot, env)
   const skillsRoot = path.join(repoRoot, "skills")
   const skillNames = await listSkills(skillsRoot)
   if (skillNames.length === 0) throw new Error(`No Codex skills were found under ${skillsRoot}`)
@@ -227,6 +257,8 @@ export async function resolveCodexDevContext(
     untrackedCount,
     skillNames,
     env: { ...env, CODEX_HOME: codexHome },
+    derivedRepository: source.repository,
+    sourceRequired: source.required,
   }
 }
 
@@ -477,17 +509,17 @@ function normalizedGitUrl(value: string | undefined): string | undefined {
   return value?.replace(/\.git\/?$/, "").replace(/\/$/, "").toLowerCase()
 }
 
-function isOfficialMarketplacePlugin(plugin: InstalledPlugin): boolean {
+function isDerivedMarketplacePlugin(plugin: InstalledPlugin, repository: string): boolean {
   const pluginSourceIsOfficial =
     plugin.source?.source === "local" ||
     (plugin.source?.source === "git" &&
-      normalizedGitUrl(plugin.source.url) === normalizedGitUrl(OFFICIAL_REPOSITORY))
+      normalizedGitUrl(plugin.source.url) === normalizedGitUrl(repository))
   return (
     plugin.pluginId === OFFICIAL_PLUGIN_ID &&
     plugin.installed === true &&
     plugin.enabled === true &&
     plugin.marketplaceSource?.sourceType === "git" &&
-    normalizedGitUrl(plugin.marketplaceSource.source) === normalizedGitUrl(OFFICIAL_REPOSITORY) &&
+    normalizedGitUrl(plugin.marketplaceSource.source) === normalizedGitUrl(repository) &&
     pluginSourceIsOfficial
   )
 }
@@ -514,7 +546,11 @@ export async function inspectCodexDevStatus(
     mode = localMatchesCheckout ? "local" : "drifted"
   } else if (plugins.length === 0 && !officialPluginConfigured) {
     mode = "absent"
-  } else if (plugins.length === 1 && isOfficialMarketplacePlugin(plugins[0]!)) {
+  } else if (
+    plugins.length === 1 &&
+    context.derivedRepository &&
+    isDerivedMarketplacePlugin(plugins[0]!, context.derivedRepository)
+  ) {
     mode = "remote"
   } else {
     mode = "drifted"
@@ -581,6 +617,11 @@ async function listMarketplaces(context: CodexDevContext, runner: CommandRunner)
 }
 
 async function ensureOfficialMarketplace(context: CodexDevContext, runner: CommandRunner): Promise<void> {
+  if (!context.derivedRepository) {
+    throw new Error(
+      "Derived repository is not configured; set COMPOUND_ENGINEERING_DERIVED_REPOSITORY before remote mode",
+    )
+  }
   const marketplaces = await listMarketplaces(context, runner)
   const existing = marketplaces.find((marketplace) => marketplace.name === OFFICIAL_MARKETPLACE)
   if (!existing) {
@@ -588,12 +629,12 @@ async function ensureOfficialMarketplace(context: CodexDevContext, runner: Comma
       "plugin",
       "marketplace",
       "add",
-      "EveryInc/compound-engineering-plugin",
+      context.derivedRepository,
       "--json",
     ])
   } else if (
     existing.marketplaceSource?.sourceType !== "git" ||
-    normalizedGitUrl(existing.marketplaceSource.source) !== normalizedGitUrl(OFFICIAL_REPOSITORY)
+    normalizedGitUrl(existing.marketplaceSource.source) !== normalizedGitUrl(context.derivedRepository)
   ) {
     throw new Error(
       `Marketplace ${OFFICIAL_MARKETPLACE} exists with an unexpected source; refusing to replace it`,
@@ -612,6 +653,11 @@ export async function switchToRemote(
   context: CodexDevContext,
   runner: CommandRunner = new BunCommandRunner(),
 ): Promise<CodexDevStatus> {
+  if (context.sourceRequired && !context.derivedRepository) {
+    throw new Error(
+      "Derived repository is required for remote mode; configure COMPOUND_ENGINEERING_DERIVED_REPOSITORY",
+    )
+  }
   const collection = await inspectLocalCollection(context)
   if (collection.kind === "collision" || collection.kind === "unrelated" || collection.kind === "broken") {
     throw new Error(`Cannot switch to remote mode while the local collection is ${collection.kind}`)
@@ -629,8 +675,12 @@ export async function switchToRemote(
   await runCodex(context, runner, ["plugin", "add", OFFICIAL_PLUGIN_ID, "--json"])
 
   const installed = await listCompoundEngineeringPlugins(context, runner)
-  if (installed.length !== 1 || !isOfficialMarketplacePlugin(installed[0]!)) {
-    throw new Error("Could not verify the official marketplace-backed Compound Engineering plugin")
+  if (
+    installed.length !== 1 ||
+    !context.derivedRepository ||
+    !isDerivedMarketplacePlugin(installed[0]!, context.derivedRepository)
+  ) {
+    throw new Error("Could not verify the configured derived marketplace-backed Compound Engineering plugin")
   }
 
   await removeLocalCollection(context)
@@ -671,6 +721,7 @@ function statusLines(context: CodexDevContext, status: CodexDevStatus): string[]
     `Branch: ${branch}`,
     `Commit: ${context.head}`,
     `Working tree: ${dirty}`,
+    `Derived source: ${context.derivedRepository ?? "not configured (remote disabled)"}`,
     `Skills: ${context.skillNames.length} (${context.skillNames.join(", ")})`,
   ]
   if (status.localTarget) {

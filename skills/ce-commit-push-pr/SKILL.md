@@ -4,6 +4,10 @@ description: Commit, push, and open a PR. Use when asked to ship/open a PR, or f
 argument-hint: "[PR ref] [mode:pipeline] [archive:on|off] [branding:on|off] [babysit:off|continuous|checkpoint]"
 ---
 
+<!-- ce-local:start skill=ce-commit-push-pr id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Jira 交付进入 Step 1 前读取 `references/local/gerrit-jira-delivery.md`；它补充 Gerrit `refs/for/*`、Change/Patch Set、Jira comment/status、reviewer 和 Android 验证证据边界。不要把 GitHub PR、GitHub Actions 或 merge 操作当作 Gerrit 流程。
+<!-- ce-local:end skill=ce-commit-push-pr id=android-workflow -->
+
 # Git Commit, Push, and PR
 
 **Asking the user:** use the host's blocking question tool already in the current tool list (match by capability, not by a host-specific name). Presence in the current tool list is proof the tool exists; never call a user-facing question tool to discover whether it exists. If a matching tool is listed but unloaded, use the host's tool-discovery primitive to load that capability — do not search for another host's tool name. Fall back to asking in chat only when no such tool is in the list or a real question call errors, and never silently skip the question.

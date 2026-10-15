@@ -1,0 +1,12 @@
+{
+  "host": "",
+  "port": 29418,
+  "user": "",
+  "query_templates": {
+    "change_detail": "gerrit query --current-patch-set --comments --format JSON change:<number>"
+  },
+  "blacklist": { "changes": [] },
+  "source_roots": [],
+  "project_repositories": {},
+  "repository_aliases": {}
+}

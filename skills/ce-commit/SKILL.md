@@ -3,6 +3,10 @@ name: ce-commit
 description: Create a git commit with a clear, value-communicating message. Use when the user asks to commit/save staged or unstaged changes with a repo-appropriate message.
 ---
 
+<!-- ce-local:start skill=ce-commit id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android 提交进入消息生成前读取 `references/local/android-commit.md`；它补充 Jira、Task/Bugfix 和设备证据约束。提交只作用于本地 Git；Gerrit push、reviewer 和 Jira comment 交给 `ce-commit-push-pr`。
+<!-- ce-local:end skill=ce-commit id=android-workflow -->
+
 # Git Commit
 
 Create well-crafted local commit(s) from the current working tree. No push, no PR — use `ce-commit-push-pr` for the full ship flow.

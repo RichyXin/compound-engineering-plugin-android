@@ -14,6 +14,10 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+<!-- ce-local:start skill=ce-sweep id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Jira 清扫按 Bug 与 Task/Story 分开建立基线前，读取 `references/local/android-jira-sweep.md`；它补充跨项目 Jira 查询、基线/差异产物、Android 证据字段和本地兼容脚本。只读扫描不自动转状态、回帖、提交 Gerrit 或操作设备。
+<!-- ce-local:end skill=ce-sweep id=android-workflow -->
+
 # Feedback Sweep
 
 **Outcome:** every item posted to a configured source since the last run is acknowledged at that source. Its recordings are analyzed, and any fix it claims is verified merged to the default branch. The open items are folded into a rolling `lfg`-ready plan.

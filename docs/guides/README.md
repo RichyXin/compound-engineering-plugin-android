@@ -137,6 +137,17 @@ Invoked when a specific need arises, not part of any chain.
 
 ---
 
+## Android and delivery
+
+| Skill | Description |
+|-------|-------------|
+| [`/ce-gerrit-reviewer`](./ce-gerrit-reviewer.md) | Review Android and automotive Gerrit changes with bounded validation and evidence. |
+| [`/ce-gerrit-watcher`](./ce-gerrit-watcher.md) | Watch incoming Gerrit changes and record only new or changed review candidates. |
+| [`/ce-notion`](./ce-notion.md) | Read and publish Markdown pages through the connected Notion workspace. |
+| [`/ce-test-android-device`](./ce-test-android-device.md) | Validate Android, emulator, and vehicle-device behavior with adb evidence. |
+
+---
+
 ## See also
 
 For the top-level install and usage guide, see [`README.md`](../../README.md). Each skill's authoritative runtime spec is in `skills/<skill>/SKILL.md`.

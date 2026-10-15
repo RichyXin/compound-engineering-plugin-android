@@ -1,0 +1,4 @@
+# 本 skill 的运行时缓存统一写到 /Volumes/extern/Documents/compound-engineering-<uid>/ce-gerrit-watcher，不在仓库内保留。
+# 此处仅做常见临时文件兜底：
+tmp/
+*.tmp

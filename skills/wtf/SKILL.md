@@ -5,6 +5,10 @@ disable-model-invocation: true
 argument-hint: "[file path, URL, pasted text, or which part lost you; blank for the last message]"
 ---
 
+<!-- ce-local:start skill=wtf id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+解释 Android、Jira 或 Gerrit 内容时，把术语翻译成当前工作中的具体含义，保留设备版本和日志字段。只解释给定材料，不把推测补成根因或交付结论。
+<!-- ce-local:end skill=wtf id=android-workflow -->
+
 # wtf
 
 The user did not follow something. Explain it the way you would to a smart colleague who was not in the room.

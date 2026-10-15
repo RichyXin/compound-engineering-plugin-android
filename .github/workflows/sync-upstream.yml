@@ -1,0 +1,65 @@
+name: Sync upstream skills
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout derived repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout EveryInc upstream
+        uses: actions/checkout@v4
+        with:
+          repository: EveryInc/compound-engineering-plugin
+          ref: main
+          path: .upstream-compound-engineering
+          fetch-depth: 1
+
+      - name: Build candidate skill tree
+        run: |
+          python3 skills/ce-sync-github-compound/scripts/sync_upstream.py \
+            --upstream .upstream-compound-engineering \
+            --target skills \
+            --report /tmp/ce-sync-report.json \
+            --apply
+          cat /tmp/ce-sync-report.json
+
+      - name: Validate candidate
+        run: |
+          bun run test:skill-guards
+          bun run release:validate
+          bun run typecheck
+          bun run test
+
+      - name: Remove disposable upstream checkout
+        run: git clean -ffd .upstream-compound-engineering
+
+      - name: Open integration pull request
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/sync-upstream
+          delete-branch: true
+          title: "chore(sync): update upstream skills"
+          commit-message: "chore(sync): update upstream skills"
+          body: |
+            Automated upstream skill synchronization. All repository validation gates passed.
+
+      - name: Enable auto-merge after checks
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PR=$(gh pr list --head automation/sync-upstream --json number --jq '.[0].number')
+          if [ -n "$PR" ]; then gh pr merge "$PR" --auto --squash; fi

@@ -4,6 +4,10 @@ description: Create a session handoff for another agent, or resume, find, and re
 argument-hint: "[create [focus] | resume [source or keywords]]"
 ---
 
+<!-- ce-local:start skill=ce-handoff id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+交接 Android 工作必须包含 Jira key、仓库/分支、Gerrit Change/Patch Set、当前根因或实现状态、已运行的构建/ADB/设备验证和剩余阻塞。敏感日志放在私有临时目录，交接正文使用简体中文并保留可复现的命令和路径。
+<!-- ce-local:end skill=ce-handoff id=android-workflow -->
+
 # Handoff
 
 Preserve enough session context for a fresh agent to orient quickly, then keep the user in control of what happens next.

@@ -5,6 +5,10 @@ argument-hint: "[mode:pipeline | mode:return-to-caller | mode:resume] [PR number
 allowed-tools: Bash(gh *), Bash(git *), Bash(bash *), Bash(python3 *), Read, Write
 ---
 
+<!-- ce-local:start skill=ce-resolve-pr-feedback id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+处理 Android Gerrit/Jira 反馈时，先读取 `references/local/gerrit-feedback.md`，再判断反馈是否成立、逐项修改并重新运行构建、测试或设备验证。回复必须引用实际 Patch Set 和证据；不能把 GitHub PR 的 review thread、merge 或自动回复机制套用到 Gerrit。
+<!-- ce-local:end skill=ce-resolve-pr-feedback id=android-workflow -->
+
 # Resolve PR Review Feedback
 
 Judge fresh PR review feedback centrally, then dispatch generic subagents seeded with the bundled fixer prompt only for approved fixes. Publish the fixes before replying and resolving. Resume completes saved judgments without another fix pass.

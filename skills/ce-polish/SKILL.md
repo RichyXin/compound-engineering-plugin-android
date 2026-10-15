@@ -5,6 +5,10 @@ disable-model-invocation: true
 argument-hint: "[PR number, branch name, or blank for current branch]"
 ---
 
+<!-- ce-local:start skill=ce-polish id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android UI polish 先对照设计或需求确认布局（来自于 figma 或者 lanhu）、资源、字体、触摸/旋钮、深色模式和多屏场景，再在目标设备上截图验证。问题若来自 Jira，记录复现版本和证据。
+<!-- ce-local:end skill=ce-polish id=android-workflow -->
+
 # Polish
 
 Put a working feature in front of the user and turn their live observations into focused UX fixes on the running page. Two ways to collect those observations: **traditional**, where the user types what could be better; and **live**, where they talk and draw on the page while a voice interviewer turns speech into units and you act on them at checkpoints.

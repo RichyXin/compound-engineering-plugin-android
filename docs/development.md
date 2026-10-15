@@ -92,6 +92,18 @@ The script derives the repository path, so it works from checkouts in any locati
 
 Do not use `codex plugin marketplace add "$PWD"` for live local development. It installs a cached copy of this checkout, so later edits are not reflected until the plugin is installed again; a matching manifest version also does not prove the cache matches the worktree. The `codex:dev` workflow instead keeps Codex linked to the current skill files.
 
+## Derived repository synchronization
+
+This checkout is the derived runtime source. EveryInc remains the upstream source, and the personal fork URL is intentionally configured by the operator rather than embedded in this repository.
+
+1. Fetch or checkout the desired upstream revision into a disposable directory.
+2. Run `bun run sync:upstream -- --upstream /absolute/path/to/upstream --report /tmp/ce-sync-report.json --apply`.
+3. Review the JSON report and run the normal repository gates before publishing the integration change.
+
+The synchronizer copies upstream English skill content, retains local-only Android/Gerrit/Notion skills, and preserves `ce-local` blocks. A blocked candidate leaves the existing `skills/` tree unchanged. Configure the personal marketplace URL in the Codex profile before using `bun run codex:dev -- remote`; remote mode fails closed when that source is absent or does not match the derived repository.
+
+For local development, set `COMPOUND_ENGINEERING_DERIVED_REPOSITORY` to the personal repository URL. The checked-in manifest intentionally leaves `derived.repository` unset so this repository never guesses an owner.
+
 </details>
 
 **Kimi Code CLI**

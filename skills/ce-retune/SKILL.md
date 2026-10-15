@@ -5,6 +5,10 @@ disable-model-invocation: true
 argument-hint: "[target model or symptom] [path to the corpus, defaults to ./skills] [bar:<n> consecutive clean runs]"
 ---
 
+<!-- ce-local:start skill=ce-retune id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+调整 skill 以适应 Android 工作时，用 Android/Jira/Gerrit 的真实任务作为评测集，同时保留前端任务样本。比较改动前后的路由、证据完整度和误操作率，避免只增加 Android 术语而没有可观察行为改善。
+<!-- ce-local:end skill=ce-retune id=android-workflow -->
+
 # Retune a Corpus for a New Model
 
 A corpus that degrades on a new model is a measurement problem before it is a writing problem: rewriting what looks wrong produces a plausible fix list and no way to know whether any item mattered.

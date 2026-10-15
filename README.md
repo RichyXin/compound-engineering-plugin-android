@@ -8,11 +8,13 @@
 
 [![Build Status](https://github.com/EveryInc/compound-engineering-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/EveryInc/compound-engineering-plugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-36-black.svg)](docs/guides/README.md)
+[![Skills](https://img.shields.io/badge/skills-41-black.svg)](docs/guides/README.md)
 
 </div>
 
-Compound Engineering is a plugin of 36 skills for AI coding agents. It structures the work around a loop — brainstorm, plan, build, review, then **capture what you learned** — so the knowledge from each change is written down where the next change can read it.
+Compound Engineering is a plugin of 41 skills for AI coding agents. It structures the work around a loop — brainstorm, plan, build, review, then **capture what you learned** — so the knowledge from each change is written down where the next change can read it.
+
+This checkout is designed to be your derived distribution. Keep `EveryInc/compound-engineering-plugin` as the upstream source, configure your own fork URL for remote installation, and load this repository's `skills/` tree as the single runtime source.
 
 It runs on 14 agent hosts, including Claude Code, Cursor, and Codex.
 
@@ -64,7 +66,7 @@ Compound Engineering is not listed in Codex's built-in plugin marketplace yet. A
 
    | Field | Value |
    | --- | --- |
-   | Source | `EveryInc/compound-engineering-plugin` |
+   | Source | `YOUR_GITHUB_OWNER/compound-engineering-plugin` |
    | Git ref | `main` |
    | Sparse paths | leave blank |
 
@@ -80,7 +82,7 @@ Register the marketplace, then install the plugin.
 1. **Register the marketplace with Codex:**
 
    ```bash
-   codex plugin marketplace add EveryInc/compound-engineering-plugin
+   codex plugin marketplace add YOUR_GITHUB_OWNER/compound-engineering-plugin
    ```
 
 2. **Install the plugin:**
@@ -96,7 +98,7 @@ The native Codex plugin install is self-contained for Compound Engineering. Spec
 For a non-default Codex profile, run every Codex-related step against the same `CODEX_HOME`. This example installs CE into a `work` profile:
 
 ```bash
-CODEX_HOME="$HOME/.codex/profiles/work" codex plugin marketplace add EveryInc/compound-engineering-plugin
+CODEX_HOME="$HOME/.codex/profiles/work" codex plugin marketplace add YOUR_GITHUB_OWNER/compound-engineering-plugin
 CODEX_HOME="$HOME/.codex/profiles/work" codex plugin add compound-engineering@compound-engineering-plugin
 ```
 
@@ -176,7 +178,7 @@ Starting from a bug instead of a feature? Use [`/ce-debug`](docs/guides/ce-debug
 
 ## Skills at a glance
 
-36 skills, grouped by what they are for. The full catalog, with a page per skill and how each one chains into the others, is in **[docs/guides](docs/guides/README.md)**.
+41 skills, grouped by what they are for. The full catalog, with a page per skill and how each one chains into the others, is in **[docs/guides](docs/guides/README.md)**.
 
 | Group | Skills | What it covers |
 |-------|--------|----------------|
@@ -186,6 +188,7 @@ Starting from a bug instead of a feature? Use [`/ce-debug`](docs/guides/ce-debug
 | [Git workflow](docs/guides/README.md#git-workflow) | `ce-commit` `ce-commit-push-pr` `ce-babysit-pr` `ce-resolve-pr-feedback` `ce-worktree` | Committing, shipping, and shepherding PRs |
 | [Autonomous](docs/guides/README.md#autonomous-pipeline) | `lfg` | The whole pipeline, hands-off |
 | [Testing & design](docs/guides/README.md#frontend-design) | `ce-test-browser` `ce-test-xcode` `ce-polish` `ce-dogfood` | Verifying and polishing what you built |
+| [Android & delivery](docs/guides/README.md#android-and-delivery) | `ce-gerrit-reviewer` `ce-gerrit-watcher` `ce-notion` `ce-sync-github-compound` `ce-test-android-device` | Android, Gerrit, Notion, and upstream synchronization |
 | [Collaboration](docs/guides/README.md#collaboration) | `ce-proof` `ce-handoff` `ce-promote` | Sharing work and handing it off |
 | [Utilities](docs/guides/README.md#workflow-utilities) | `ce-setup` `ce-noslop` `wtf` `ce-retune` `ce-riffrec-feedback-analysis` | Setup, writing, and maintenance |
 

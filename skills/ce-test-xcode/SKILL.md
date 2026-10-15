@@ -5,6 +5,10 @@ argument-hint: "[scheme name or 'current' to use default]"
 disable-model-invocation: true
 ---
 
+<!-- ce-local:start skill=ce-test-xcode id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+此 skill 不用于当前 Android 主流程，也不执行 Xcode/iOS 验证。Android 构建后的设备、模拟器和车机台架验收统一使用 `ce-test-android-device`。
+<!-- ce-local:end skill=ce-test-xcode id=android-workflow -->
+
 # Xcode Simulator Test
 
 Build and exercise an iOS app on a simulator, preserving screenshots, logs, human-verification results, and failures as evidence for the user.

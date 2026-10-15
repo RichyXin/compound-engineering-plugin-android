@@ -3,6 +3,10 @@ name: ce-bakeoff
 description: "Develop independent competing solutions to a defined brief, compare them, and synthesize a winning approach. Use when choosing well requires developing alternatives beyond their current form. Use ce-pov to judge developed material and ce-ideate to discover opportunities."
 ---
 
+<!-- ce-local:start skill=ce-bakeoff id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+在 Android 技术方案比较中，候选必须结合模块边界、Android 版本、系统权限、构建成本和真机验证成本。若方案涉及 Jira 或 Gerrit，保留工单与 Change 的可追溯性；结论只写入计划，不直接修改代码或外部平台。
+<!-- ce-local:end skill=ce-bakeoff id=android-workflow -->
+
 # Bake-off
 
 Develop concrete competing solutions and return the strongest coherent approach to the user or calling skill. You do the generation, comparison, selection, synthesis, and verification. The caller decides adoption and does the subsequent work. Done means at least two usable independent candidates received an independent assessment, the coordinator reconciled it with its own comparison, the final artifact was verified against evidence and the brief, and the complete decision reached its consumer; otherwise return an explicit incomplete or unresolved result. The purpose is exploration before commitment, not a larger option count.

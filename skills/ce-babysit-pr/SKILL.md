@@ -1,8 +1,12 @@
 ---
 name: ce-babysit-pr
-description: "Babysits an open GitHub PR until merge-ready. Use when asked to watch a PR over time — not for one-shot comment resolution or one CI failure. GitHub (incl. Enterprise) only."
+description: "【已弃用/禁止调用】Babysits an open GitHub PR until merge-ready. Use when asked to watch a PR over time — not for one-shot comment resolution or one CI failure. GitHub (incl. Enterprise) only."
 argument-hint: "[PR number|URL|blank=current branch] [watch|checkpoint] [duration] [posture:target|stack-ready|stack-land]"
 ---
+
+<!-- ce-local:start skill=ce-babysit-pr id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+此 skill 在 Android 工作中不作为 GitHub PR 监控入口。涉及 Gerrit Change、Patch Set、评审和 Verified 状态时，转交 `ce-gerrit-watcher`；不要把 GitHub PR 的合并或 CI 流程套用到 Gerrit。
+<!-- ce-local:end skill=ce-babysit-pr id=android-workflow -->
 
 # Babysit a PR
 

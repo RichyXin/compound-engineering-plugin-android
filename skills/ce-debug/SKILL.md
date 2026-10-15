@@ -4,6 +4,10 @@ description: "Diagnosis loop for bugs and failing behavior. Use when asked to de
 argument-hint: "[issue reference, error message, test path, or description of broken behavior]"
 ---
 
+<!-- ce-local:start skill=ce-debug id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+Android 诊断开始前读取 `references/local/android-debug.md`。当输入是 Android 项目的 Jira 故障（包括 Bug、Crash、ANR、Reopen、客户问题或自动化测试告警）时，按该 reference 调用当前项目上下文提供的 `jira-bug-analysis`；由它负责 Jira 分流、归档、时间/日志/PID 门禁、模块定位和详细报告，`ce-debug` 只消费返回结果并继续通用 Debug 生命周期。`jira-bug-analysis` 不可调用时停止该 Jira 分支并报告缺失能力，不恢复已删除的重复流程。
+<!-- ce-local:end skill=ce-debug id=android-workflow -->
+
 # Debug and Fix
 
 Find the root cause of a failure, then — when the user chooses to — fix it with test-first discipline.

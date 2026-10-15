@@ -1,0 +1,223 @@
+{
+  "date": "2026-10-15",
+  "source": "/Users/richy/.agents/skills-repo/skills-android",
+  "derived": "/Users/richy/.agents/compound-engineering-plugin/skills",
+  "links": [
+    {
+      "name": "ce-babysit-pr",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-babysit-pr",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-babysit-pr",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-babysit-pr"
+    },
+    {
+      "name": "ce-brainstorm",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-brainstorm",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-brainstorm",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-brainstorm"
+    },
+    {
+      "name": "ce-code-review",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-code-review",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-code-review",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-code-review"
+    },
+    {
+      "name": "ce-commit",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-commit",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-commit",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-commit"
+    },
+    {
+      "name": "ce-commit-push-pr",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-commit-push-pr",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-commit-push-pr",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-commit-push-pr"
+    },
+    {
+      "name": "ce-compound",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-compound",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-compound",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-compound"
+    },
+    {
+      "name": "ce-compound-refresh",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-compound-refresh",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-compound-refresh",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-compound-refresh"
+    },
+    {
+      "name": "ce-debug",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-debug",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-debug",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-debug"
+    },
+    {
+      "name": "ce-doc-review",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-doc-review",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-doc-review",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-doc-review"
+    },
+    {
+      "name": "ce-dogfood",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-dogfood",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-dogfood",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-dogfood"
+    },
+    {
+      "name": "ce-explain",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-explain",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-explain",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-explain"
+    },
+    {
+      "name": "ce-gerrit-reviewer",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-gerrit-reviewer",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-gerrit-reviewer",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-gerrit-reviewer"
+    },
+    {
+      "name": "ce-gerrit-watcher",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-gerrit-watcher",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-gerrit-watcher",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-gerrit-watcher"
+    },
+    {
+      "name": "ce-handoff",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-handoff",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-handoff",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-handoff"
+    },
+    {
+      "name": "ce-ideate",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-ideate",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-ideate",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-ideate"
+    },
+    {
+      "name": "ce-notion",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-notion",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-notion",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-notion"
+    },
+    {
+      "name": "ce-optimize",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-optimize",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-optimize",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-optimize"
+    },
+    {
+      "name": "ce-plan",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-plan",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-plan",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-plan"
+    },
+    {
+      "name": "ce-polish",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-polish",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-polish",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-polish"
+    },
+    {
+      "name": "ce-pov",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-pov",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-pov",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-pov"
+    },
+    {
+      "name": "ce-product-pulse",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-product-pulse",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-product-pulse",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-product-pulse"
+    },
+    {
+      "name": "ce-promote",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-promote",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-promote",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-promote"
+    },
+    {
+      "name": "ce-proof",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-proof",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-proof",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-proof"
+    },
+    {
+      "name": "ce-resolve-pr-feedback",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-resolve-pr-feedback",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-resolve-pr-feedback",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-resolve-pr-feedback"
+    },
+    {
+      "name": "ce-riffrec-feedback-analysis",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-riffrec-feedback-analysis",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-riffrec-feedback-analysis",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-riffrec-feedback-analysis"
+    },
+    {
+      "name": "ce-setup",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-setup",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-setup",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-setup"
+    },
+    {
+      "name": "ce-simplify-code",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-simplify-code",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-simplify-code",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-simplify-code"
+    },
+    {
+      "name": "ce-strategy",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-strategy",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-strategy",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-strategy"
+    },
+    {
+      "name": "ce-sweep",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-sweep",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-sweep",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-sweep"
+    },
+    {
+      "name": "ce-sync-github-compound",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-sync-github-compound",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-sync-github-compound",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-sync-github-compound"
+    },
+    {
+      "name": "ce-test-android-device",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-test-android-device",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-test-android-device",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-test-android-device"
+    },
+    {
+      "name": "ce-test-browser",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-test-browser",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-test-browser",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-test-browser"
+    },
+    {
+      "name": "ce-test-xcode",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-test-xcode",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-test-xcode",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-test-xcode"
+    },
+    {
+      "name": "ce-work",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-work",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-work",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-work"
+    },
+    {
+      "name": "ce-worktree",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/ce-worktree",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/ce-worktree",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/ce-worktree"
+    },
+    {
+      "name": "lfg",
+      "old_target": "/Users/richy/.agents/skills-repo/skills-android/lfg",
+      "new_target": "/Users/richy/.agents/compound-engineering-plugin/skills/lfg",
+      "archive": "/Users/richy/.agents/skill-link-history/2026-10-15-unified-source/lfg"
+    }
+  ]
+}

@@ -4,6 +4,10 @@ description: Refresh the repo's captured learnings against the current codebase.
 argument-hint: "[optional: scope hint — directory, filename, module, or keyword] [mode:non-interactive] "
 ---
 
+<!-- ce-local:start skill=ce-compound-refresh id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+刷新学习文档时检查 Android 版本、产品线、模块是否仍有效；同时核对 Jira/Gerrit 流程是否漂移。不要把一次性客户配置写成通用 Android 规则，过期结论应标明证据和替代路径。
+<!-- ce-local:end skill=ce-compound-refresh id=android-workflow -->
+
 # Compound Refresh
 
 Audit the learnings under `<root>/solutions/` against the current codebase, apply the maintenance actions the evidence supports, and deliver a complete per-doc report plus committed changes. The report and the corrected document set are the deliverables. The store only compounds value if every doc can be trusted.

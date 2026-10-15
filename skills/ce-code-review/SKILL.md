@@ -4,6 +4,10 @@ description: "Review a named diff or PR for bugs, regressions, tests, and standa
 argument-hint: "[mode:agent] [apply:local] [blank to review current branch, or provide PR link]"
 ---
 
+<!-- ce-local:start skill=ce-code-review id=android-workflow anchor=frontmatter-end lang=zh-CN -->
+审查 Android diff 时，在 Stage 1 确定范围后读取 `references/local/android-review.md`；按其中的 Java style gate、Android 风险清单、reviewer 路由和证据要求补充上游流程。以 Jira/计划作为意图来源，以 Gerrit 当前 Patch Set 作为范围；只报告 findings，不自行 push、投票或回填。
+<!-- ce-local:end skill=ce-code-review id=android-workflow -->
+
 # Code Review
 
 Help the caller deliver a correct change within the agreed scope. Find defects and improvements whose consequences justify action; judge the code against its intended behavior and project requirements, not a preferred rewrite. Serious defects remain important even when the diff is small. An adequate change needs no findings.
@@ -34,7 +38,7 @@ Follow these steps in order; the references supply the detail but never change t
 
 ## Operating principles
 
-- **Report-only by default; never push.** A bare `ce-code-review` invocation produces findings and does not apply them. Entering the apply stage requires `apply:local`, or an explicit user request in the invoking prompt to apply or fix this review's findings; a deprecated `mode:autofix` token is neither. `mode:agent` never mutates the tree, even when nested inside a workflow that later applies findings. Never push, open PRs, or file tickets in any mode.
-- **No blocking prompts.** Never use `AskUserQuestion`, `request_user_input`, `ask_user`, or other blocking question tools. Infer intent, plan, and scope from explicit tokens, git state, PR metadata, and conversation. Note uncertainty in Coverage or the verdict — do not stop to ask.
-- **Explicit mutations only.** Never run `gh pr checkout`, `git checkout`, `git switch`, or similar branch-switch commands. Passing a PR number, URL, or branch name selects **review scope**, not permission to mutate the working tree. Uncommitted work can only be reviewed from the checkout that holds it, so to review it on a feature branch, stay on that branch (or check it out yourself) and pass `base:` or no target.
-- **Report outcomes, not machinery.** What you show the user is about the review: what is being examined, which coverage is included and the one-line reason for each conditional lens, the independent cross-model pass, and the findings. Name what the user would recognize, such as a PR number, a reviewer's concern, or a peer model. This skill's internal labels, dispatch bookkeeping, and setup narration stay out of user-facing text. Never claim more about the peer than its receipt attests. This governs *what* you surface and suppress, not the wording; use your own voice.
+- **Report-only by default; never push.** A bare invocation reports findings. Apply only with `apply:local` or an explicit fix request; `mode:autofix` is deprecated. `mode:agent` never mutates. Never push, open PRs, or file tickets.
+- **No blocking prompts.** Do not use question tools. Infer intent, plan, and scope from tokens, git state, metadata, and conversation; record uncertainty in Coverage or the verdict.
+- **Explicit mutations only.** Never run `gh pr checkout`, `git checkout`, `git switch`, or similar branch switches. A PR/branch argument selects review scope, not mutation permission; review uncommitted work in its current checkout.
+- **Report outcomes, not machinery.** Show scope, included lenses and reasons, peer pass, and findings. Keep internal labels and setup narration out of user-facing text, and claim only what receipts support.
