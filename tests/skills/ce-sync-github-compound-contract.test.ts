@@ -6,7 +6,7 @@ import { load } from "js-yaml"
 const root = path.join(import.meta.dir, "..", "..")
 
 describe("derived skill source contract", () => {
-  test("manifest declares five local-only skills and current inventory is 41", () => {
+  test("manifest declares five local-only skills and the inventory matches the recorded stable release", () => {
     const manifest = load(readFileSync(path.join(root, ".compound-engineering/upstream-sync.yaml"), "utf8")) as any
     const local = manifest.inventory.local_only_skills as string[]
     const skills = readdirSync(path.join(root, "skills")).filter((name) => {
@@ -14,7 +14,9 @@ describe("derived skill source contract", () => {
     })
     expect(local).toHaveLength(5)
     expect(new Set(local).size).toBe(5)
-    expect(skills).toHaveLength(41)
+    const state = JSON.parse(readFileSync(path.join(root, ".compound-engineering/SYNC_STATE.json"), "utf8"))
+    expect(skills.sort()).toEqual(Object.keys(state.skills).sort())
+    expect(skills).toHaveLength(state.inventory.upstream_skills + local.length)
     expect(skills.filter((name) => local.includes(name))).toHaveLength(5)
   })
 

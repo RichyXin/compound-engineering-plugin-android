@@ -12,7 +12,7 @@ Produce the profile by inspecting:
 - **Conventions & instruction files** — paths and a short digest of the *root* `AGENTS.md`/`CLAUDE.md`/`GEMINI.md`/`ARCHITECTURE.md`/`README.md`/`CONTRIBUTING.md`/`STRATEGY.md`, **and any project-wide Cursor rules** (`.cursor/rules/*.mdc` or a root `.cursorrules`): coding standards, testing conventions, review process, and (from `STRATEGY.md`) the target problem/approach/active tracks. These are project-wide conventions, so they belong in the cached profile (unlike *subdirectory-scoped* instruction files, which stay fresh per the exclusion below).
 - **Vocabulary** — from `CONCEPTS.md` if present, the canonical domain terms/processes/status concepts.
 
-Do NOT include the `docs/solutions/` file enumeration or subdirectory-scoped instruction files — those are re-globbed fresh by consumers, never cached.
+Do NOT include the `<root>/solutions/` file enumeration or subdirectory-scoped instruction files — those are re-globbed fresh by consumers, never cached.
 
 ## Output
 

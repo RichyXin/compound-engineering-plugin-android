@@ -27,7 +27,7 @@ Notion 是用户工作流里的协作文档和知识库。`ce-notion` 是 Androi
 
 支持这些调用形状：
 
-- `/ce-notion "publish docs/plans/foo.md to Notion"`
+- `/ce-notion "publish <plan-file> to Notion"`
 - `/ce-notion "把刚才生成的方案发布到 Notion"`
 - `/ce-notion <Notion page URL>`，读取页面并总结或按用户要求评论/修改
 - `/ce-notion "search Notion for <topic>"`

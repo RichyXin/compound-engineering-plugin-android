@@ -4,13 +4,11 @@ description: "Explore vague or ambitious ideas into a right-sized requirements-o
 argument-hint: "[feature idea or problem to explore] [output:html]"
 ---
 
-<!-- ce-local:start skill=ce-brainstorm id=android-workflow anchor=frontmatter-end lang=zh-CN -->
-需要明确界定需求是否是 Android 设备上的需求，如果是 Android 需求，Android 需求澄清要显式确认目标设备/版本、用户交互行为行为、Jira 工单（如有）、Gerrit 交付边界和可验证结果等。Requirements-only 计划使用简体中文记录这些约束，不提前编造实现细节。
-<!-- ce-local:end skill=ce-brainstorm id=android-workflow -->
+Android 先读 `references/local/android.md`。
 
 # Brainstorm a Feature or Improvement
 
-Brainstorming answers **WHAT** to build through dialogue; `ce-plan` then enriches the same unified plan artifact with **HOW**. This skill does not implement code. **The current year is 2026**, for dating the artifact.
+Brainstorming answers **WHAT** to build through dialogue; `ce-plan` then enriches the same unified plan artifact with **HOW**. This skill does not implement code.
 
 **Outcome:** a result sized to the work that `ce-plan` can build on without inventing product behavior, scope boundaries, or success criteria: a chat paragraph for Lightweight work, or a requirements-only unified plan under `<root>/plans/` when a file is earned.
 
@@ -56,8 +54,8 @@ Phases run in this order. Each names the files it cannot run correctly without: 
 | before the first question, and for the whole run — non-software route included | Read `references/interaction-rules.md` | the Core Principles, and the Interaction Rules: one question per turn, ask only decisions the environment cannot settle, the blocking-question-tool default and the visual-probe gate that overrides it, when a question is genuinely open-ended, and the one `ce-prototype` routing test this skill states in full there |
 | before treating a decision the conversation carries as settled | Read `references/settled-decisions.md` | the settlement test; skipping it re-asks a decided question or promotes an unexamined assertion |
 | 0.0 output mode | `references/output-mode.md` | the `OUTPUT_FORMAT` precedence; the token-parsing convention |
-| 0.1–0.4 resume, classify, route, scope | `references/phase-0.md` | resume scan; the stop-and-route classification; scope tiers; the coherent-work gate (is this one piece of work?); both tripwires (visual or spatial features; unfamiliar territory); the task list |
-| 1 understand the idea | `references/dialogue.md` | context scan and grounding scout; opt-in Slack researcher; pressure test; blindspot and visual-probe gates; the conflict gate against existing `CONCEPTS.md` and verified code; Phase 1.3 exit condition |
+| 0.1–0.4 resume, classify, route, scope | `references/phase-0.md` | resume scan; the stop-and-route classification; scope tiers; the coherent-work gate (is this one piece of work?); the tripwires (visual or spatial features; unfamiliar territory; unnamed domain vocabulary); the task list |
+| 1 understand the idea | `references/dialogue.md` | context scan and grounding scout; opt-in Slack researcher; pressure test; blindspot and visual-probe gates; the vocabulary lens; the conflict gate against existing `CONCEPTS.md` and verified code; Phase 1.3 exit condition |
 | 2–2.6 approaches, synthesis, verification | `references/approaches.md`, plus `references/synthesis-summary.md` before composing the synthesis | approach generation; model elevation; the scoping synthesis; the claim verifier |
 | 3 write the plan | `references/plan-write.md`, then `references/brainstorm-sections.md` and the rendering reference for the format | whether a doc is warranted; the section contract; the Ready for Planning Check |
 | 4 handoff | `references/handoff.md` | the option set and its visibility conditions; the rendering-mode rule; per-selection dispatch, including what `ce-plan` is passed; closing summaries |

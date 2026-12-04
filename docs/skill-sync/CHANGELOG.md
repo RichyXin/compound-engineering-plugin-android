@@ -55,3 +55,7 @@
 - delegated: Android Jira Bug, Crash, ANR, Reopen, customer and autotest diagnosis now calls the declared `jira-bug-analysis` context skill instead of duplicating its archive, timestamp, attachment, log/PID, module and report workflow
 - boundary: Ford/Jira workflow and domain references remain in the declared `ford-monterey` context pack; generic plugin prose contains no project paths or accounts
 - validation: pending Python/cache checks and Bun skill guards
+
+## 2026-12-04 – stable 3.40.0
+
+Integrated the complete official release at `fee989473c030702c76a8e3e9df69f06cf49fb85`. The derived tree contains 38 upstream skills and five local skills. The restored synchronization entry now selects stable releases and preserves their Git ancestry. `ce-help` routes Gerrit reviews, monitoring and device tests to the derived skills. `ce-retro` separates reusable Android lessons from product-specific context. Local guidance that would exceed a host prompt limit lives in the skill's own `references/local/android.md`; the entry point names when to read it.

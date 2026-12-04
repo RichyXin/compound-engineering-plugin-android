@@ -8,7 +8,8 @@
 #   ACP_STUB_NPX_ARGV_LOG  if set, receives one argv entry per line
 #   ACP_STUB_NPX_ENV_LOG   if set, receives the npm_config_* settings acpx runs under,
 #                          the adapter launch variables, and the contents of the
-#                          CLAUDE_CODE_EXECUTABLE file when it is one
+#                          CLAUDE_CODE_EXECUTABLE and PI_ACP_PI_COMMAND files when
+#                          they are ones
 #   ACP_STUB_NPX_CALLS     if set, a counter file incremented per invocation; the Nth
 #                          call replays <base>.<N>.* instead of <base>.* when any exist
 #   ACP_STUB_NPX_PROMPT_LOG if set, receives a copy of the --file prompt (suffixed .<N>
@@ -25,14 +26,34 @@ if [ -n "${ACP_STUB_NPX_ENV_LOG:-}" ]; then
   {
     printf 'npm_config_prefer_offline=%s\n' "${npm_config_prefer_offline-<unset>}"
     printf 'npm_config_fetch_retries=%s\n' "${npm_config_fetch_retries-<unset>}"
+    printf 'npm_config_prefer_online=%s\n' "${npm_config_prefer_online-<unset>}"
     printf 'CODEX_PATH=%s\n' "${CODEX_PATH-<unset>}"
+    printf 'CODEX_CONFIG=%s\n' "${CODEX_CONFIG-<unset>}"
     printf 'CLAUDE_CODE_EXECUTABLE=%s\n' "${CLAUDE_CODE_EXECUTABLE-<unset>}"
     printf 'OPENCODE_DISABLE_PROJECT_CONFIG=%s\n' "${OPENCODE_DISABLE_PROJECT_CONFIG-<unset>}"
     printf 'OPENCODE_CONFIG_CONTENT=%s\n' "${OPENCODE_CONFIG_CONTENT-<unset>}"
+    printf 'GEMINI_HOME=%s\n' "${GEMINI_HOME-<unset>}"
+    printf 'ANTIGRAVITY_HARNESS_PATH=%s\n' "${ANTIGRAVITY_HARNESS_PATH-<unset>}"
+    printf 'GEMINI_API_KEY=%s\n' "${GEMINI_API_KEY-<unset>}"
+    printf 'GOOGLE_CLOUD_PROJECT=%s\n' "${GOOGLE_CLOUD_PROJECT-<unset>}"
+    if [ -n "${GEMINI_HOME:-}" ] && [ -f "$GEMINI_HOME/antigravity-acp/settings.json" ]; then
+      printf -- '--- GEMINI_HOME settings ---\n'
+      cat "$GEMINI_HOME/antigravity-acp/settings.json"
+    fi
+    if [ -n "${GEMINI_HOME:-}" ] && [ -f "$GEMINI_HOME/antigravity-acp/acp_token.json" ]; then
+      printf -- '--- GEMINI_HOME token %s sha256:%s ---\n' \
+        "$(perl -e 'printf "%04o", (stat shift)[2] & 07777' "$GEMINI_HOME/antigravity-acp/acp_token.json")" \
+        "$(perl -MDigest::SHA=sha256_hex -0777 -ne 'print sha256_hex($_)' "$GEMINI_HOME/antigravity-acp/acp_token.json")"
+    fi
     printf 'PWD=%s\n' "$(pwd -P)"
     if [ -n "${CLAUDE_CODE_EXECUTABLE:-}" ] && [ -f "$CLAUDE_CODE_EXECUTABLE" ]; then
       printf -- '--- CLAUDE_CODE_EXECUTABLE contents ---\n'
       cat "$CLAUDE_CODE_EXECUTABLE"
+    fi
+    printf 'PI_ACP_PI_COMMAND=%s\n' "${PI_ACP_PI_COMMAND-<unset>}"
+    if [ -n "${PI_ACP_PI_COMMAND:-}" ] && [ -f "$PI_ACP_PI_COMMAND" ]; then
+      printf -- '--- PI_ACP_PI_COMMAND contents ---\n'
+      cat "$PI_ACP_PI_COMMAND"
     fi
   } > "$ACP_STUB_NPX_ENV_LOG"
 fi

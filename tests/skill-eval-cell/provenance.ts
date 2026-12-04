@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto"
 import fs from "node:fs"
 import path from "node:path"
+import { HOSTS } from "./hosts"
 
 export const PACK_SCHEMA_VERSION = 2
 // The trusted assessment path, not only gradeArm's immediate dependencies.
@@ -67,6 +68,19 @@ export function graderFingerprint(dir = import.meta.dir): Fingerprint {
     if (!fs.lstatSync(path.join(dir, file)).isFile()) throw new Error(`grader is not a regular file: ${file}`)
   }
   return fingerprint(dir, GRADER_FILES)
+}
+
+/** Every workspace file a grade reads, so containment cannot miss a criterion kind. */
+export function workspaceGradePaths(grade: {
+  workspace_contains?: Array<{ path: string }>
+  workspace_lacks?: Array<{ path: string }>
+  json_field?: Array<{ path?: string }>
+}): string[] {
+  return [
+    ...(grade.workspace_contains ?? []).map((check) => check.path),
+    ...(grade.workspace_lacks ?? []).map((check) => check.path),
+    ...(grade.json_field ?? []).flatMap((check) => (check.path === undefined ? [] : [check.path])),
+  ]
 }
 
 /** Workspace criteria may read only paths covered by the evidence fingerprint. */
@@ -157,7 +171,7 @@ export function verifyEvidence(out: string, expectedManifestHash?: string): void
     throw new Error("no unique host results were collected")
   }
   for (const host of summary.hosts_run) {
-    if (!["claude", "codex", "grok", "opencode"].includes(host)) throw new Error("unknown recorded host")
+    if (!(HOSTS as readonly string[]).includes(host)) throw new Error("unknown recorded host")
     const dir = containedPath(out, `hosts/${host}`)
     for (const name of ["stdout.txt", "stderr.txt", "exit.json", "prompt.md", "argv.json", "git-status.txt", "git-head-files.txt"]) {
       if (!fs.lstatSync(path.join(dir, name)).isFile()) throw new Error(`missing regular host evidence: ${name}`)

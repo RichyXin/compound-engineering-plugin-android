@@ -266,7 +266,7 @@ class OperationReporter:
             **details,
             "error": str(error) or error.__class__.__name__,
             "error_type": error.__class__.__name__,
-            "traceback": "".join(traceback.format_exception(error)).strip(),
+            "traceback": "".join(traceback.format_exception(type(error), error, error.__traceback__)).strip(),
         }
         self._append(event, details, level="ERROR")
 

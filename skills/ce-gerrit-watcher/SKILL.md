@@ -141,20 +141,19 @@ Incoming reviews: <N> 个（已过滤黑名单 <M> 个）
 ### 带黑名单过滤的查询脚本
 
 ```bash
-SKILL_DIR="<absolute path of this skill directory>"
-PYTHON_BIN=""
+SKILL_DIR="<absolute path of this skill directory>";
+PYTHON_BIN="";
 for candidate in python3 python py; do
   if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c '' >/dev/null 2>&1; then
-    PYTHON_BIN="$candidate"
-    break
-  fi
-done
-[ -n "$PYTHON_BIN" ] || { echo "No runnable Python interpreter" >&2; exit 1; }
-"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py"          # 首次建基线；之后仅输出变化项
-"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --all    # 读取本地完整快照（不额外拉取详情）
-"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --full   # 立即做一次轻量全量对账
-"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --exclude-branch <branch>  # 可重复传入，精确分支匹配
-"$PYTHON_BIN" "$SKILL_DIR/scripts/query-change-status.py" --input <input.json> --output <result.json>
+    PYTHON_BIN="$candidate";
+    break;
+  fi;
+done;
+[ -n "$PYTHON_BIN" ] || { echo "No runnable Python interpreter" >&2; exit 1; };
+"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py";
+"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --all;
+"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --full;
+"$PYTHON_BIN" "$SKILL_DIR/scripts/query-incoming.py" --exclude-branch <branch>;
 ```
 
 查询脚本支持 `--report-dir <dir>` 覆盖历史报告目录；日志目录会自动放在该目录的同级 `logs/`。`query-incoming --table` 会在表格后打印报告与日志路径。

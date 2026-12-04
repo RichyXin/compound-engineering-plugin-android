@@ -17,9 +17,11 @@ import { tmpdir } from "node:os"
 import path from "node:path"
 import { spawnSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { ACPX_PIN } from "../helpers/acpx-pin"
-import { alive } from "../helpers/process"
-import { acpNpxBin, acpStream as acpStreamAt, COMPLETED_RESULT as COMPLETED, type StreamSpec } from "./helpers/ce-work-acp-stub"
+import { ACPX_RANGE } from "../helpers/acpx-pin"
+import { alive, survivors } from "../helpers/process"
+import {
+  acpNpxBin, acpStream as acpStreamAt, COMPLETED_RESULT as COMPLETED, signInWaitStream, type StreamSpec, unadvertisedStream,
+} from "./helpers/ce-work-acp-stub"
 
 setDefaultTimeout(20_000)
 
@@ -33,7 +35,7 @@ const CONTROLLER = path.join(process.cwd(), "skills/ce-work/scripts/unit-workspa
 const SCHEMA = path.join(process.cwd(), "skills/ce-work/references/implementation-result-schema.json")
 const STREAMS = path.join(process.cwd(), "tests/fixtures/acpx-streams")
 type PreparedUnit = { authorization_path: string; workspace: string; packet_path: string; result_dir: string }
-const ROUTES = ["codex", "claude", "grok-cli", "cursor", "composer", "grok-cursor", "opencode"] as const
+const ROUTES = ["codex", "claude", "grok-cli", "cursor", "composer", "grok-cursor", "opencode", "antigravity", "pi"] as const
 type Route = typeof ROUTES[number]
 const GROK_CURSOR_PRESET = "grok-4.7[context=256k,reasoning_effort=high,fast=true]"
 const COMPOSER_PRESET = "composer-2.5[fast=true]"
@@ -45,6 +47,8 @@ const ROUTE_CONTRACTS = {
   composer: { target: "composer", intermediaries: ["cursor"] },
   "grok-cursor": { target: "grok", intermediaries: ["cursor"] },
   opencode: { target: "opencode", intermediaries: [] },
+  antigravity: { target: "antigravity", intermediaries: [] },
+  pi: { target: "pi", intermediaries: [] },
 } as const
 const roots: string[] = []
 const templateRoots: string[] = []
@@ -104,6 +108,16 @@ type Fixture = ReturnType<typeof fixture>
 
 function acpStream(spec: StreamSpec = {}) {
   return acpStreamAt(path.join(temp("ce-work-stream-"), "s"), spec)
+}
+
+function staleThenStream(second: (spec: StreamSpec) => string) {
+  const base = path.join(temp("ce-work-stale-"), "s")
+  for (const ext of ["stderr", "exit"]) writeFileSync(`${base}.1.${ext}`, readFileSync(path.join(STREAMS, `stale-npm-metadata.${ext}`)))
+  const replay = second({})
+  for (const ext of ["stdout", "stderr", "exit"]) {
+    if (existsSync(`${replay}.${ext}`)) writeFileSync(`${base}.2.${ext}`, readFileSync(`${replay}.${ext}`))
+  }
+  return base
 }
 
 function stubBin(f: Fixture, stream: string = acpStream(), hook = "") {
@@ -258,12 +272,17 @@ describe("ce-work fixed write routes", () => {
     composer: { contains: ["cursor exec --config-option mode=agent"], model: COMPOSER_PRESET },
     "grok-cursor": { contains: ["cursor exec --config-option mode=agent"], model: GROK_CURSOR_PRESET },
     opencode: { contains: [" acp exec --config-option mode=build"] },
+    antigravity: {
+      contains: ["GEMINI_HOME=<gemini-home>", "antigravity exec --config-option mode=auto_edit --config-option thinking_level=high"],
+      model: "gemini-4-argon",
+    },
+    pi: { contains: ["PI_ACP_PI_COMMAND=<pi-wrapper>", "pi exec --file <prompt-file>"] },
   }
 
-  test.each([...ROUTES])("%s runs through the pinned acpx with every permission approved in the workspace", (route) => {
+  test.each([...ROUTES])("%s uses its supported acpx range with every permission approved in the workspace", (route) => {
     const out = emit(route, cleanEnv())
     expect(out.status).toBe(0)
-    expect(out.stdout).toContain(`npx -y acpx@${ACPX_PIN} --cwd <workspace> --format json --mcp-config <mcp-config>`)
+    expect(out.stdout).toContain(`npx -y --package ${ACPX_RANGE} -- env -u npm_config_package acpx --cwd <workspace> --format json --mcp-config <mcp-config>`)
     expect(out.stdout).toContain("--approve-all")
     expect(out.stdout).toContain("--file <prompt-file>")
     const expected = ROUTE_ARGV[route]
@@ -278,11 +297,14 @@ describe("ce-work fixed write routes", () => {
     ["claude", "low", "effort=low"],
     ["claude", "max", "effort=max"],
     ["grok-cli", "medium", "reasoning_effort=medium"],
+    ["antigravity", "low", "thinking_level=low"],
+    ["opencode", "max", "mode=build --config-option effort=max"],
+    ["opencode", "none", "mode=build --config-option effort=none"],
   ])("CROSS_MODEL_EFFORT_OVERRIDE retunes %s to %s", (route, value, option) => {
     expect(emit(route, { ...cleanEnv(), CROSS_MODEL_EFFORT_OVERRIDE: value }).stdout).toContain(option)
   })
 
-  // Cursor fixes effort in its model preset and OpenCode has no effort option over ACP.
+  // Cursor fixes effort in its model preset.
   test.each([
     ["codex", "minimal"],
     ["codex", "none"],
@@ -291,7 +313,9 @@ describe("ce-work fixed write routes", () => {
     ["cursor", "high"],
     ["composer", "high"],
     ["grok-cursor", "high"],
-    ["opencode", "max"],
+    ["opencode", "minimal"],
+    ["antigravity", "xhigh"],
+    ["pi", "high"],
   ])("CROSS_MODEL_EFFORT_OVERRIDE rejects %s at %s, failing closed before dispatch", (route, value) => {
     const proc = emit(route, { ...cleanEnv(), CROSS_MODEL_EFFORT_OVERRIDE: value })
     expect(proc.status).toBe(2)
@@ -367,6 +391,8 @@ describe("ce-work fixed write routes", () => {
       npm_config_cache: path.join(f.root, "npm-cache"),
       npm_config_registry: "http://registry.invalid/",
       NPM_CONFIG_USERCONFIG: path.join(f.root, "npmrc"),
+      npm_config_min_release_age: "60",
+      NPM_CONFIG_BEFORE: "2026-08-01",
       ...secrets,
     }))
 
@@ -375,6 +401,8 @@ describe("ce-work fixed write routes", () => {
     expect(childEnv).toContain(`npm_config_cache=${path.join(f.root, "npm-cache")}`)
     expect(childEnv).toContain("npm_config_registry=http://registry.invalid/")
     expect(childEnv).toContain(`NPM_CONFIG_USERCONFIG=${path.join(f.root, "npmrc")}`)
+    expect(childEnv).toContain("npm_config_min_release_age=60")
+    expect(childEnv).toContain("NPM_CONFIG_BEFORE=2026-08-01")
     expect(childEnv).toContain("npm_config_prefer_offline=true")
     expect(childEnv).toContain(`CURSOR_CONFIG_DIR=${cursorConfig}`)
     for (const [name, value] of Object.entries(secrets)) {
@@ -403,6 +431,22 @@ describe("ce-work fixed write routes", () => {
     const launch = captured(f, "launch-env")
     expect(launch).toContain("--safe-mode")
     expect(launch).toContain(path.join(bin, "claude"))
+  })
+
+  test("pi launches the real pi through a private wrapper that ignores project Pi files", () => {
+    const f = fixture()
+    const bin = stubBin(f)
+    const result = run("pi", f, withBin(bin))
+    expect(result.code).toBe(0)
+    const launch = captured(f, "launch-env")
+    expect(launch).toContain(`exec ${path.join(bin, "pi")} --no-approve "$@"`)
+    expect(flagValue(argv(f), "--model")).toBeUndefined()
+  })
+
+  test("a pi model pin must be provider/model", () => {
+    const pin = (model: string) => emit("pi", { ...cleanEnv(), CE_WORK_MODEL_OVERRIDE_TARGET: "pi", CE_WORK_MODEL_OVERRIDE: model })
+    expect(pin("anthropic/claude-opus-5-5").stdout).toContain("--model anthropic/claude-opus-5-5 pi exec")
+    expect(pin("claude-opus-5-5").status).toBe(2)
   })
 
   test("target-scoped model overrides do not make unrelated route probes unavailable", () => {
@@ -493,6 +537,8 @@ describe("ce-work fixed write routes", () => {
     ["composer", null],
     ["grok-cursor", null],
     ["opencode", null],
+    ["antigravity", "thinking_level=high"],
+    ["pi", null],
   ] as const)("%s without an authorized effort keeps the 13-key schema and its default effort argv", (route, effort) => {
     const f = fixture()
     const result = run(route, f, withBin(stubBin(f)))
@@ -504,7 +550,7 @@ describe("ce-work fixed write routes", () => {
     ])
     const args = argv(f)
     if (effort) expect(args).toContain(effort)
-    else expect(args.filter((arg) => /^(reasoning_)?effort=/.test(arg))).toEqual([])
+    else expect(args.filter((arg) => /^(reasoning_)?effort=|^thinking_level=/.test(arg))).toEqual([])
     expect(result.result.effort_requested).toBeNull()
   })
 
@@ -512,6 +558,8 @@ describe("ce-work fixed write routes", () => {
     ["codex", "xhigh", "reasoning_effort=xhigh"],
     ["claude", "max", "effort=max"],
     ["grok-cli", "low", "reasoning_effort=low"],
+    ["antigravity", "low", "thinking_level=low"],
+    ["opencode", "high", "effort=high"],
   ] as const)("%s builds its effort option from the authorized effort %s", (route, effort, expected) => {
     const f = fixture()
     const digest = createHash("sha256").update(readFileSync(f.packet)).digest("hex")
@@ -541,7 +589,8 @@ describe("ce-work fixed write routes", () => {
   test.each([
     ["cursor", "high"],
     ["grok-cli", "max"],
-    ["opencode", "max"],
+    ["opencode", "minimal"],
+    ["antigravity", "xhigh"],
   ] as const)("an authorized effort the %s route cannot honor publishes an unavailable receipt", (route, effort) => {
     const f = fixture()
     const digest = createHash("sha256").update(readFileSync(f.packet)).digest("hex")
@@ -649,7 +698,7 @@ describe("ce-work fixed write routes", () => {
   // npm launches acpx through `sh -c`; Ubuntu's dash does not exec the command, so
   // a TERM sent to the npx leader alone stops at the shell and leaves acpx and the
   // agent running. The route must be stopped as a whole process group.
-  test("stopping a route at the raw-output cap stops its descendants too", () => {
+  test("stopping a route at the raw-output cap stops its descendants too", async () => {
     const f = fixture()
     const pidFile = path.join(f.root, "grandchild.pid")
     const bin = stubBin(f, acpStream(), `sleep 30 & echo $! > '${pidFile}'; printf '%02048d' 0; wait; exit 0`)
@@ -657,7 +706,7 @@ describe("ce-work fixed write routes", () => {
     expect(result.result.failure_reason).toContain("exceeded 256 bytes")
     const grandchild = Number(readFileSync(pidFile, "utf8").trim())
     expect(grandchild).toBeGreaterThan(0)
-    expect(alive(grandchild)).toBe(false)
+    expect(await survivors([grandchild])).toEqual([])
   })
 
   test("an app-bundled codex CLI off PATH satisfies the codex route (issue #1272)", () => {
@@ -671,6 +720,14 @@ describe("ce-work fixed write routes", () => {
     const result = run("codex", f, { ...cleanEnv(), PATH: isolatedPath(bin), CROSS_MODEL_CODEX_APP_DIRS: bundle })
     expect(result.result.terminal_status).toBe("completed")
     expect(captured(f, "launch-env")).toContain(`CODEX_PATH=${path.join(bundle, "codex")}`)
+  })
+
+  test("the codex route disables the user's Codex plugins so the peer cannot pick up CE skills (issue #1788)", () => {
+    const f = fixture()
+    const bin = stubBin(f)
+    const result = run("codex", f, { ...cleanEnv(), PATH: isolatedPath(bin) })
+    expect(result.result.terminal_status).toBe("completed")
+    expect(captured(f, "launch-env")).toContain('CODEX_CONFIG={"features":{"plugins":false}}\n')
   })
 
   test.each([...ROUTES])("%s is unavailable when enforceable confinement is required", (route) => {
@@ -698,6 +755,23 @@ describe("ce-work acpx outcomes", () => {
     expect(ok.result.terminal_status).toBe("completed")
   })
 
+  test("a model the provider rejects in reply text is named in the failure reason with the advertised models", () => {
+    const f = fixture()
+    const result = run("codex", f, withBin(stubBin(f, path.join(STREAMS, "model-rejected-end-turn"))))
+    expect(result.code).toBe(1)
+    expect(result.result.terminal_status).toBe("failed")
+    expect(result.result.failure_reason).toContain("The 'gpt-6-luna' model is not supported when using Codex with a ChatGPT account.")
+    expect(result.result.failure_reason).toContain("advertised models: gpt-6.1-sol, gpt-6-sol, gpt-6-luna, gpt-5.6-sol")
+  })
+
+  test("a cancelled turn after a refused permission names that refusal", () => {
+    const f = fixture()
+    const result = run("codex", f, withBin(stubBin(f, acpStream({ stopReason: "cancelled", exit: 5, text: "partial" }))))
+    expect(result.code).toBe(1)
+    expect(result.result.failure_reason).toContain("permission request cancelled the turn")
+    expect(result.result.failure_reason).not.toContain("stopReason=cancelled")
+  })
+
   test.each([
     ["cancelled", acpStream({ stopReason: "cancelled" }), "ended with cancelled"],
     ["errored", acpStream({ error: "quota exhausted", exit: 1 }), "quota exhausted"],
@@ -713,6 +787,19 @@ describe("ce-work acpx outcomes", () => {
     expect(argv(f)).toContain("grok-build")
   })
 
+  test("the first line of a Node startup error is the pre-egress reason", () => {
+    const f = fixture()
+    const base = path.join(temp("ce-work-node-"), "s")
+    const line = "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '@openclaw/fs-safe/dist/advanced.js'"
+    writeFileSync(`${base}.stderr`, `node:internal/modules/esm/resolve:275\n${line}\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1207:15)\n`)
+    writeFileSync(`${base}.exit`, "1\n")
+    const result = run("claude", f, withBin(stubBin(f, base)))
+    expect(result.code).toBe(2)
+    expect(result.result.terminal_status).toBe("unavailable")
+    expect(result.result.failure_reason).toContain(`transport unavailable (pre-egress, route): ${line}`)
+    expect(result.result.failure_reason).not.toContain("acpx exited")
+  })
+
   test.each([
     ["npm could not fetch acpx", path.join(STREAMS, "npm-fetch-failure"), "pre-egress, shared): npm error"],
     ["the adapter rejected the model", path.join(STREAMS, "unknown-model"), "pre-egress, route): Cannot apply --model"],
@@ -723,6 +810,36 @@ describe("ce-work acpx outcomes", () => {
     expect(result.result.terminal_status).toBe("unavailable")
     expect(result.result.actual_route).toBeNull()
     expect(result.result.failure_reason).toContain(`transport unavailable (${reason}`)
+  })
+
+  test.each([["npm-release-age", "shared"], ["npm-release-age-adapter", "route"]])("%s reports the date cutoff after one policy-respecting refresh (%s)", (stream, scope) => {
+    const f = fixture()
+    const result = run("codex", f, withBin(acpNpxBin(temp("ce-work-bin-"), f.capture, path.join(STREAMS, stream), "", true)))
+    expect(captured(f, "calls").trim()).toBe("2")
+    expect(result.code).toBe(2)
+    expect(result.result.terminal_status).toBe("unavailable")
+    expect(result.result.failure_reason).toContain(`transport unavailable (pre-egress, ${scope}): npm could not resolve ${ACPX_RANGE}`)
+    expect(result.result.failure_reason).toContain("check min-release-age/before policy or wait for the cooldown")
+    expect(result.stderr).not.toContain("stale cached")
+    expect(result.stderr).toContain("npm policy unchanged")
+  })
+
+  test("an npm resolve on stale cached metadata retries the same route once with fresh metadata", () => {
+    const f = fixture()
+    const result = run("codex", f, withBin(acpNpxBin(temp("ce-work-bin-"), f.capture, staleThenStream(acpStream), "", true)))
+    expect(captured(f, "calls").trim()).toBe("2")
+    expect(result.code).toBe(0)
+    expect(result.result.terminal_status).toBe("completed")
+    expect(captured(f, "launch-env")).toContain("npm_config_prefer_offline=false\nnpm_config_fetch_retries=0\nnpm_config_prefer_online=true\n")
+  })
+
+  test("stale-metadata text after the prompt was sent is not retried", () => {
+    const f = fixture()
+    const stream = acpStream({ error: "No matching version found", stderr: readFileSync(path.join(STREAMS, "stale-npm-metadata.stderr"), "utf8"), exit: 1 })
+    const result = run("codex", f, withBin(acpNpxBin(temp("ce-work-bin-"), f.capture, stream, "", true)))
+    expect(captured(f, "calls").trim()).toBe("1")
+    expect(result.result.terminal_status).toBe("failed")
+    expect(captured(f, "launch-env")).toContain("npm_config_prefer_offline=true\n")
   })
 
   test.each([
@@ -761,6 +878,197 @@ describe("ce-work acpx outcomes", () => {
     const result = run("grok-cli", f, { ...cleanEnv(), PATH: isolatedPath(bin) })
     expect(result.code).toBe(2)
     expect(result.result.failure_reason).toBe("transport unavailable (pre-egress, route): the agent CLI for route 'grok-cli' is not installed")
+  })
+})
+
+describe("ce-work antigravity route", () => {
+  const ARGON = "gemini-4-argon"
+  const FLASH = "gemini-3.8-flash"
+  const stream = (make: (base: string) => string) => make(path.join(temp("ce-work-stream-"), "s"))
+
+  function checkModel(model: string, env: NodeJS.ProcessEnv) {
+    return spawnSync("bash", [SCRIPT, "--check-model", "antigravity", model], { encoding: "utf8", env })
+  }
+
+  test.each([["npm-release-age", "shared"], ["npm-release-age-adapter", "route"]])("--check-model reports %s after one policy-respecting refresh (%s)", (stream, scope) => {
+    const f = fixture()
+    const bin = acpNpxBin(temp("ce-work-bin-"), f.capture, path.join(STREAMS, stream), "", true)
+    const check = checkModel(FLASH, { ...cleanEnv(), PATH: isolatedPath(bin), HOME: temp("ce-work-real-home-") })
+    expect(captured(f, "calls").trim()).toBe("2")
+    expect(check.status).toBe(2)
+    expect(check.stderr).toContain(`transport unavailable (pre-egress, ${scope}): npm could not resolve ${ACPX_RANGE}`)
+    expect(check.stderr).toContain("check min-release-age/before policy or wait for the cooldown")
+    expect(check.stderr).not.toContain("stale cached")
+    expect(check.stderr).toContain("npm policy unchanged")
+  })
+
+  test("--check-model retries once with fresh npm metadata when the cached metadata is stale", () => {
+    const f = fixture()
+    const bin = acpNpxBin(temp("ce-work-bin-"), f.capture, staleThenStream(() => {
+      const base = path.join(temp("ce-work-stream-"), "s")
+      writeFileSync(`${base}.stdout`, `${JSON.stringify({ action: "session_ensured", created: true, acpxRecordId: "rec-check" })}\n`)
+      writeFileSync(`${base}.exit`, "0\n")
+      return base
+    }), "", true)
+    const check = checkModel(FLASH, { ...cleanEnv(), PATH: isolatedPath(bin), HOME: temp("ce-work-real-home-") })
+    expect(check.stderr).not.toContain("transport unavailable")
+    expect(check.status).toBe(0)
+    expect(captured(f, "calls").trim()).toBe("2")
+  })
+
+  test("--emit-adapter strips Google credentials and runs Argon in auto_edit mode with a private GEMINI_HOME", () => {
+    const out = emit("antigravity", cleanEnv()).stdout
+    expect(out).toContain(`npx -y --package ${ACPX_RANGE} -- env -u npm_config_package acpx --cwd`)
+    expect(out).toStartWith("env -u GEMINI_API_KEY -u GOOGLE_API_KEY -u GOOGLE_APPLICATION_CREDENTIALS -u GOOGLE_CLOUD_PROJECT -u GOOGLE_CLOUD_LOCATION -u GOOGLE_GENAI_USE_VERTEXAI -u AGY_LLM_GATEWAY_URL ")
+    expect(out).toContain(`--approve-all --model ${ARGON} antigravity exec --config-option mode=auto_edit --config-option thinking_level=high`)
+  })
+
+  // Covers AE1: the preflight check disqualifies Argon before any prompt, and
+  // init binds the Flash candidate, which runs as authorized.
+  test("an account offering only Flash fails the Argon check without a prompt and runs the Flash authorization", () => {
+    const f = fixture()
+    const realHome = temp("ce-work-real-home-")
+    const argonBin = stubBin(f, stream((base) => unadvertisedStream(base, ARGON, FLASH)))
+    const checkEnv = { ...cleanEnv(), PATH: isolatedPath(argonBin), HOME: realHome }
+    const argon = checkModel(ARGON, checkEnv)
+    expect(argon.status).toBe(2)
+    expect(argon.stderr).toContain(`did not advertise that model. Available models: ${FLASH}`)
+    const args = argv(f)
+    expect(args.join(" ")).toContain(`--model ${ARGON} antigravity sessions new --name `)
+    expect(args).not.toContain("--file")
+    expect(args).not.toContain("exec")
+    // A refused model opens no session record, and the check leaves no ~/.acpx behind.
+    expect(readdirSync(realHome)).toEqual([])
+
+    // An offered model: acpx records the session under $HOME/.acpx. The check
+    // deletes only its own record and keeps a pre-existing directory.
+    const sessions = path.join(realHome, ".acpx", "sessions")
+    mkdirSync(sessions, { recursive: true })
+    writeFileSync(path.join(sessions, "rec-check.json"), "{}")
+    writeFileSync(path.join(sessions, "rec-other.json"), "{}")
+    const flashBin = stubBin(f, stream((base) => {
+      writeFileSync(`${base}.stdout`, `${JSON.stringify({ action: "session_ensured", created: true, acpxRecordId: "rec-check" })}\n`)
+      writeFileSync(`${base}.exit`, "0\n")
+      return base
+    }))
+    expect(checkModel(FLASH, { ...cleanEnv(), PATH: isolatedPath(flashBin), HOME: realHome }).status).toBe(0)
+    expect(readdirSync(sessions)).toEqual(["rec-other.json"])
+
+    const result = run("antigravity", f, withBin(stubBin(f)), undefined, { model_requested: FLASH })
+    expect(result.code).toBe(0)
+    expect(JSON.parse(readFileSync(f.prepared!.authorization_path, "utf8")).model_requested).toBe(FLASH)
+    expect(flagValue(argv(f), "--model")).toBe(FLASH)
+    expect(result.result.terminal_status).toBe("completed")
+    expect(result.result.model_requested).toBe(FLASH)
+    expect(result.result.actual_route).toBe("antigravity")
+    expect(result.result.model_actual).toBe("unverified")
+  })
+
+  test("an Argon authorization on an account without Argon is unavailable before any prompt", () => {
+    const f = fixture()
+    const result = run("antigravity", f, withBin(stubBin(f, stream((base) => unadvertisedStream(base, ARGON, FLASH)))))
+    expect(result.code).toBe(2)
+    expect(result.result.terminal_status).toBe("unavailable")
+    expect(result.result.model_requested).toBe(ARGON)
+    expect(result.result.actual_route).toBeNull()
+    expect(result.result.failure_reason).toStartWith(`transport unavailable (pre-egress, route): Cannot apply --model "${ARGON}"`)
+    expect(readFileSync(path.join(f.resultDir, "adapter.log"), "utf8")).not.toContain("session/prompt")
+  })
+
+  test("a runtime waiting for a Google sign-in is stopped before any prompt with a sign-in remedy", () => {
+    const f = fixture()
+    const started = Date.now()
+    const result = run("antigravity", f, withBin(stubBin(f, stream(signInWaitStream)), {
+      CROSS_MODEL_SESSION_START_SECS: "1", CE_WORK_ACTIVITY_POLL_SECS: "1",
+    }))
+    expect(result.code).toBe(2)
+    expect(result.result.terminal_status).toBe("unavailable")
+    expect(result.result.failure_reason).toContain("transport unavailable (pre-egress, route): Antigravity is waiting for a Google sign-in")
+    expect(Date.now() - started).toBeLessThan(25_000)
+  }, 60_000)
+
+  test("the model check reports a session still waiting for sign-in as not offered", () => {
+    const f = fixture()
+    const bin = stubBin(f, stream(signInWaitStream))
+    const proc = checkModel(FLASH, { ...cleanEnv(), PATH: `${bin}:${process.env.PATH}`, CROSS_MODEL_SESSION_START_SECS: "1" })
+    expect(proc.status).toBe(2)
+    expect(proc.stderr).toContain("Antigravity is waiting for a Google sign-in")
+  }, 60_000)
+
+  test("a model check whose acpx exits still stops a runtime left in its group", async () => {
+    const f = fixture()
+    const pidFile = path.join(f.root, "left-behind.pid")
+    const ensured = stream((base) => {
+      writeFileSync(`${base}.stdout`, `${JSON.stringify({ action: "session_ensured", created: true, acpxRecordId: "rec-left" })}\n`)
+      writeFileSync(`${base}.exit`, "0\n")
+      return base
+    })
+    const bin = stubBin(f, ensured, `(sleep 30 & echo $! > '${pidFile}'; wait) &`)
+    const proc = checkModel(FLASH, { ...cleanEnv(), PATH: `${bin}:${process.env.PATH}`, HOME: temp("ce-work-check-home-") })
+    expect(proc.status).toBe(0)
+    const leftBehind = Number(readFileSync(pidFile, "utf8").trim())
+    expect(await survivors([leftBehind], 10_000)).toEqual([])
+  }, 60_000)
+
+  test("interrupting the model check stops its detached acpx group", async () => {
+    const f = fixture()
+    const pidFile = path.join(f.root, "check-grandchild.pid")
+    const bin = stubBin(f, stream(signInWaitStream), `sleep 30 & echo $! > '${pidFile}'`)
+    const proc = Bun.spawn(["bash", SCRIPT, "--check-model", "antigravity", FLASH], {
+      env: { ...cleanEnv(), PATH: `${bin}:${process.env.PATH}` }, stdout: "ignore", stderr: "ignore",
+    })
+    const deadline = Date.now() + 20_000
+    while (!existsSync(pidFile) && Date.now() < deadline) await Bun.sleep(100)
+    const grandchild = Number(readFileSync(pidFile, "utf8").trim())
+    expect(alive(grandchild)).toBe(true)
+    proc.kill("SIGTERM")
+    await proc.exited
+    expect(await survivors([grandchild], 10_000)).toEqual([])
+  }, 60_000)
+
+  test("a non-Gemini model is refused alike by the controller, the worker, and the model check", () => {
+    const model = "claude-sonnet-4-6"
+    const f = fixture()
+    const plan = path.join(f.canonical, "docs", "plans", "plan.md")
+    const init = spawnSync("python3", [
+      CONTROLLER, "init", "--run-id", "non-gemini", "--repo", f.canonical, "--plan", plan,
+      "--plan-digest", createHash("sha256").update(readFileSync(plan)).digest("hex"),
+      "--binding-json", JSON.stringify({ mode: "prefer", target: "antigravity", model, source: "test" }),
+      "--egress-json", JSON.stringify({ sanction_source: "test", route: "antigravity", intermediaries: [], exposed_material: ["U3"], restrictions: [] }),
+    ], { encoding: "utf8", env: { ...process.env, CE_WORK_RUNS_ROOT: f.runs } })
+    expect(init.status).not.toBe(0)
+    expect(`${init.stdout}${init.stderr}`).toContain("binding model is not compatible with the sanctioned fixed route")
+
+    const g = fixture()
+    const digest = createHash("sha256").update(readFileSync(g.packet)).digest("hex")
+    const forged = run("antigravity", g, withBin(stubBin(g)), digest, { model_requested: model }, true)
+    expect(forged.code).toBe(2)
+    expect(forged.stderr).toContain("authorization model is incompatible with the fixed route")
+    expect(existsSync(path.join(g.capture, "argv"))).toBe(false)
+
+    const override = emit("antigravity", { ...cleanEnv(), CE_WORK_MODEL_OVERRIDE_TARGET: "antigravity", CE_WORK_MODEL_OVERRIDE: model })
+    expect(override.status).toBe(2)
+    expect(override.stderr).toContain("not compatible with route 'antigravity'")
+    const h = fixture()
+    const check = checkModel(model, withBin(stubBin(h)))
+    expect(check.status).toBe(2)
+    expect(existsSync(path.join(h.capture, "argv"))).toBe(false)
+  })
+
+  test("the env -i child gets a private oauth-personal GEMINI_HOME and the helper, never an ambient Google key", () => {
+    const f = fixture()
+    const bin = stubBin(f)
+    const result = run("antigravity", f, withBin(bin, { GEMINI_API_KEY: "SENTINEL-gemini", GOOGLE_CLOUD_PROJECT: "SENTINEL-project" }), undefined, { model_requested: FLASH })
+    expect(result.code).toBe(0)
+    const launch = captured(f, "launch-env")
+    expect(launch).toContain("GEMINI_API_KEY=<unset>")
+    expect(launch).toContain("GOOGLE_CLOUD_PROJECT=<unset>")
+    expect(launch).toContain(`ANTIGRAVITY_HARNESS_PATH=${path.join(bin, "localharness_external")}`)
+    expect(launch).toContain('{"auth":{"type":"oauth-personal"}}')
+    const geminiHome = launch.match(/^GEMINI_HOME=(.*)$/m)?.[1] ?? ""
+    expect(path.basename(path.dirname(geminiHome))).toStartWith("ce-work-adapter-")
+    expect(existsSync(geminiHome)).toBe(false)
+    expect(captured(f, "env")).not.toContain("SENTINEL-")
   })
 })
 

@@ -70,7 +70,7 @@ Select the current worktree as the active Codex development source:
 bun run codex:dev -- local
 ```
 
-This creates one collection symlink at `$CODEX_HOME/skills/compound-engineering-local` (default `~/.codex/skills/compound-engineering-local`) pointing to this worktree's `skills/` directory. It removes installed Compound Engineering plugin variants through the Codex CLI so a cached marketplace plugin cannot shadow or duplicate the local skills. It does not copy skills, change the checkout, pull Git, or touch unrelated entries under `$CODEX_HOME/skills`.
+This creates one collection symlink at `$CODEX_HOME/skills/compound-engineering-local` (default `~/.codex/skills/compound-engineering-local`) pointing to this worktree's `skills/` directory. It removes installed Compound Engineering plugin variants through the Codex CLI so a cached marketplace plugin cannot shadow or duplicate the local skills. It does not copy skills, change the checkout, pull Git, or touch unrelated entries under `$CODEX_HOME/skills`. If a deleted worktree leaves this managed symlink dangling, `local` (or its `refresh` alias) replaces it and reports the stale and new targets. Real files, directories, and valid symlinks to unrelated locations are still protected.
 
 The link exposes exactly what is in the selected worktree, including modified and untracked skills. Ordinary edits therefore need no reinstall, and current Codex versions detect direct skill changes automatically. Start a new session after switching between local and remote installation modes; if an ordinary skill edit does not appear, restart Codex.
 
@@ -91,18 +91,6 @@ bun run codex:dev -- remove
 The script derives the repository path, so it works from checkouts in any location, including paths with spaces. It inherits the active `CODEX_HOME`; set `CODEX_HOME` on the command when testing an isolated profile. Run every mode against the same `CODEX_HOME` you use to launch Codex.
 
 Do not use `codex plugin marketplace add "$PWD"` for live local development. It installs a cached copy of this checkout, so later edits are not reflected until the plugin is installed again; a matching manifest version also does not prove the cache matches the worktree. The `codex:dev` workflow instead keeps Codex linked to the current skill files.
-
-## Derived repository synchronization
-
-This checkout is the derived runtime source. EveryInc remains the upstream source, and the personal fork URL is intentionally configured by the operator rather than embedded in this repository.
-
-1. Fetch or checkout the desired upstream revision into a disposable directory.
-2. Run `bun run sync:upstream -- --upstream /absolute/path/to/upstream --report /tmp/ce-sync-report.json --apply`.
-3. Review the JSON report and run the normal repository gates before publishing the integration change.
-
-The synchronizer copies upstream English skill content, retains local-only Android/Gerrit/Notion skills, and preserves `ce-local` blocks. A blocked candidate leaves the existing `skills/` tree unchanged. Configure the personal marketplace URL in the Codex profile before using `bun run codex:dev -- remote`; remote mode fails closed when that source is absent or does not match the derived repository.
-
-For local development, set `COMPOUND_ENGINEERING_DERIVED_REPOSITORY` to the personal repository URL. The checked-in manifest intentionally leaves `derived.repository` unset so this repository never guesses an owner.
 
 </details>
 
@@ -172,3 +160,10 @@ agy plugin install "$PWD/.agy"
 ```
 
 See [`.agy/INSTALL.md`](../.agy/INSTALL.md) for remote install and pinning examples.
+
+
+## Derived repository synchronization
+
+The local distribution tracks official stable EveryInc releases. From the derived checkout, run `bun run sync:upstream` to compare your current branch with the latest stable tag. On a clean integration branch, `bun run sync:upstream -- --apply` merges the complete release. Resolve any Git conflicts with the local Android adaptations in view, stage the resolutions, and run `bun run sync:upstream -- --record` to refresh the inventory. To pin an offline run, pass `--upstream /path/to/official-checkout` at its stable tag.
+
+Validate the result with the skill guards, release checks, full tests and typecheck before committing the merge. Preserve its upstream parent for the next synchronization. The derived marketplace is configured in `.compound-engineering/upstream-sync.yaml`; an explicit `COMPOUND_ENGINEERING_DERIVED_REPOSITORY` overrides it.

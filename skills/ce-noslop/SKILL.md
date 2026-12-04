@@ -1,12 +1,10 @@
 ---
 name: ce-noslop
-description: "Rewrite, check, or draft prose so it carries no AI writing tells, reads plainly on the first read, and keeps every source fact. Use when asked to make writing plainer or free of those tells, to check writing for them, or when drafting from supplied content. Use ce-promote for channel-specific marketing copy."
+description: "Rewrite, draft, or check prose for clarity and AI writing tells while preserving every source fact. Use ce-promote for channel-specific marketing copy."
 argument-hint: "[mode:author|edit|detect] [text, file path, or nothing]"
 ---
 
-<!-- ce-local:start skill=ce-noslop id=android-workflow anchor=frontmatter-end lang=zh-CN -->
-涉及 Android、Jira、Gerrit 的对外说明，保留真实版本、Change、Patch Set、测试结果和残余风险；去掉模板化表述但不删除证据。中文新增内容使用简体中文，代码、命令、日志和专有名词原样保留。
-<!-- ce-local:end skill=ce-noslop id=android-workflow -->
+Android/Jira/Gerrit 先读 `references/local/android.md`。
 
 # Write without slop
 
@@ -38,10 +36,10 @@ Pick by who reads the result. The caller's own interaction contract wins over an
 
 Apply these to every sentence, in author mode as constraints and in edit or detect mode as checks.
 
-1. **Mechanism.** Does the sentence say what the thing does, or how it feels? Replace the feeling with the fact it displaced, or cut the sentence.
+1. **Mechanism.** Does the sentence say what the thing does, or how it feels or what it is like? Replace the feeling or figure with the fact it displaced, or cut the sentence.
 2. **Portability.** Could the sentence move to another project unchanged? Then it carries no fact about this one.
 3. **Actor.** Who does the verb? Name them when the source says who. Keep the passive when the actor is unknown or naming it adds nothing.
-4. **One idea.** Would the reader have to reread to hold the sentence? Split it. A sentence the reader gets on the first pass stays, however long.
+4. **One idea.** Would the reader have to reread or decode the sentence? Split it or spell it out. A sentence the reader gets on the first pass stays, however long.
 5. **Density.** One device proves nothing. Three or more distinct patterns in a passage, or one repeated across passages, is a finding.
 6. **Decision first.** Does the first sentence carry the outcome the reader needs?
 7. **Reader.** Can someone without the document or the code open act on this? Gloss the identifier or name the consequence.

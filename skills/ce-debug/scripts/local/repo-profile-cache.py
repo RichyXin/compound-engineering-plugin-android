@@ -66,7 +66,7 @@ _EUID = effective_uid()
 USER_TMP_ROOT = f"/tmp/compound-engineering-{_EUID}" if _EUID is not None else None
 CACHE_ROOT = os.path.join(USER_TMP_ROOT, "repo-profile") if USER_TMP_ROOT else None
 
-# --- Profile-input set (the schema-derived superset, per the plan's R3) -------
+# --- Profile-input set (the schema-derived superset) -------
 # Any change to one of these — including a NEW untracked file — must invalidate
 # the cached profile. Conservative by design: over-invalidating costs a
 # re-derive; under-invalidating serves a stale profile (a cardinal-rule break).

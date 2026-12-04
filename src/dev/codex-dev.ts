@@ -85,6 +85,7 @@ export interface CodexDevStatus {
   localTarget?: string
   localMatchesCheckout: boolean
   officialPluginConfigured: boolean
+  recoveredTarget?: string
 }
 
 const OFFICIAL_PLUGIN_ID = "compound-engineering@compound-engineering-plugin"
@@ -290,7 +291,9 @@ export async function inspectLocalCollection(context: CodexDevContext): Promise<
   }
 }
 
-export async function activateLocalCollection(context: CodexDevContext): Promise<void> {
+export async function activateLocalCollection(
+  context: CodexDevContext,
+): Promise<ManagedCollectionLinkExpectation> {
   await fs.mkdir(path.dirname(context.collectionPath), { recursive: true })
   const desiredTarget = await fs.realpath(context.skillsRoot)
   const state = await inspectLocalCollection(context)
@@ -300,17 +303,15 @@ export async function activateLocalCollection(context: CodexDevContext): Promise
   if (state.kind === "unrelated") {
     throw new Error(`${context.collectionPath} points outside a Compound Engineering checkout; refusing to overwrite it`)
   }
-  if (state.kind === "broken") {
-    throw new Error(`${context.collectionPath} is a broken symlink; refusing to overwrite it`)
-  }
-  if (state.kind === "valid" && state.resolvedTarget === desiredTarget) return
+  if (state.kind === "valid" && state.resolvedTarget === desiredTarget) return state
 
   await replaceManagedCollectionLink(context.collectionPath, desiredTarget, state)
+  return state
 }
 
 export type ManagedCollectionLinkExpectation =
   | { kind: "absent" }
-  | { kind: "valid"; target: string }
+  | { kind: "valid" | "broken"; target: string }
 
 export async function removeManagedCollectionLink(
   collectionPath: string,
@@ -434,7 +435,7 @@ export async function replaceManagedCollectionLink(
 
 async function restoreLocalCollection(
   context: CodexDevContext,
-  previous: Extract<LocalCollectionState, { kind: "absent" | "valid" }>,
+  previous: ManagedCollectionLinkExpectation,
   activatedTarget: string,
 ): Promise<void> {
   if (previous.kind === "absent") {
@@ -447,9 +448,10 @@ async function restoreLocalCollection(
   })
 }
 
-export async function removeLocalCollection(context: CodexDevContext): Promise<boolean> {
-  const state = await inspectLocalCollection(context)
-  if (state.kind === "absent") return false
+function assertLocalCollectionRemovable(
+  context: CodexDevContext,
+  state: LocalCollectionState,
+): asserts state is Extract<LocalCollectionState, { kind: "absent" | "valid" }> {
   if (state.kind === "collision") {
     throw new Error(`${context.collectionPath} exists and is not a symlink; refusing to remove it`)
   }
@@ -459,6 +461,12 @@ export async function removeLocalCollection(context: CodexDevContext): Promise<b
   if (state.kind === "broken") {
     throw new Error(`${context.collectionPath} is a broken symlink; refusing to remove it automatically`)
   }
+}
+
+export async function removeLocalCollection(context: CodexDevContext): Promise<boolean> {
+  const state = await inspectLocalCollection(context)
+  assertLocalCollectionRemovable(context, state)
+  if (state.kind === "absent") return false
   await removeManagedCollectionLink(context.collectionPath, state.target)
   return true
 }
@@ -591,12 +599,8 @@ export async function switchToLocal(
   context: CodexDevContext,
   runner: CommandRunner = new BunCommandRunner(),
 ): Promise<CodexDevStatus> {
-  const previous = await inspectLocalCollection(context)
-  if (previous.kind !== "absent" && previous.kind !== "valid") {
-    throw new Error(`Cannot switch to local mode while the local collection is ${previous.kind}`)
-  }
   const activatedTarget = await fs.realpath(context.skillsRoot)
-  await activateLocalCollection(context)
+  const previous = await activateLocalCollection(context)
   try {
     const plugins = await listCompoundEngineeringPlugins(context, runner)
     await removeLocalPluginConflicts(context, runner, plugins)
@@ -604,6 +608,7 @@ export async function switchToLocal(
     if (status.mode !== "local") {
       throw new Error(`Could not verify local Codex development mode (reported ${status.mode})`)
     }
+    if (previous.kind === "broken") status.recoveredTarget = previous.target
     return status
   } catch (error) {
     await restoreLocalCollection(context, previous, activatedTarget)
@@ -695,6 +700,7 @@ export async function removeCodexDevInstallation(
   context: CodexDevContext,
   runner: CommandRunner = new BunCommandRunner(),
 ): Promise<CodexDevStatus> {
+  assertLocalCollectionRemovable(context, await inspectLocalCollection(context))
   const plugins = await listCompoundEngineeringPlugins(context, runner)
   await removeLocalPluginConflicts(context, runner, plugins)
   await removeLocalCollection(context)
@@ -779,6 +785,9 @@ export async function runCodexDevCommand(
       break
   }
 
+  if (status.recoveredTarget !== undefined) {
+    write(`Recovered stale local skills link: ${status.recoveredTarget} -> ${status.localTarget}`)
+  }
   for (const line of statusLines(context, status)) write(line)
   if (command !== "status") {
     write(

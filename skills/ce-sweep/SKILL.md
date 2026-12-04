@@ -32,7 +32,7 @@ Jira 清扫按 Bug 与 Task/Story 分开建立基线前，读取 `references/loc
 
 - A source whose config entry has `approved: false` receives no source-side write, ever — no ack, no close-out — even when the write tool is available. Its items are still fetched and upserted as `ack_deferred`; they are never skipped.
 - Raw media is never committed. Only the plan and the repo-internal state are.
-- A fix ref reaches a git or gh command only when the whole value is a bare PR number (`#?\d+`) or a commit SHA (`[0-9a-f]{7,40}`). Anything else stays an unresolved claim.
+- A fix ref reaches a git or gh command only when the whole value is a bare PR number (`#?\d+`) or a commit SHA (`[0-9a-f]{7,40}`). Anything else is an unverified claim.
 - Every upsert carries its source's `sensitive` flag.
 
 

@@ -2,7 +2,7 @@
 
 Read this when a repo-grounding skill needs the question-agnostic **project profile** (stack, deps, conventions, structure). The profile is derived once and reused within a session and across sessions and skills at an unchanged commit — only the *question-specific* grounding for the current run is ever re-derived.
 
-This file is **byte-duplicated** into every consuming skill (the plugin has no cross-skill import mechanism). All copies must stay identical; `tests/repo-profile-cache-parity.test.ts` enforces it. The deterministic cache I/O lives in the co-located `scripts/repo-profile-cache.py`; the derivation-on-miss is done by the co-located `references/agents/repo-profiler.md` persona.
+This file is **byte-duplicated** into every consuming skill (the plugin has no cross-skill import mechanism). All copies must stay identical; `tests/repo-profile-cache-parity.test.ts` enforces it. The deterministic cache I/O lives in the co-located `scripts/local/repo-profile-cache.py`; the derivation-on-miss is done by the co-located `references/local/agents/repo-profiler.md` persona.
 
 ## What is cached (the agnostic profile)
 
@@ -18,7 +18,7 @@ A single JSON object, versioned by `profile_schema_version`:
 
 Never read from the cache — recompute every run:
 
-- The `docs/solutions/` enumeration (a new learning, even uncommitted, must be visible — re-globbing it is ~free and the match reads files fresh anyway).
+- The `<root>/solutions/` enumeration (a new learning, even uncommitted, must be visible — re-globbing it is ~free and the match reads files fresh anyway).
 - Subdirectory-scoped instruction files (area-scoped `CLAUDE.md`/`AGENTS.md`).
 - All question-specific grounding: a candidate's call-sites/footprint, prior-decision matches, feature patterns, git history of touched files, tracker/PR activity, external research.
 
@@ -38,19 +38,19 @@ Two checkouts at the same commit share the same entry. Lookup is git metadata on
 Invoke the helper via the `SKILL_DIR` anchor (set `SKILL_DIR` to the absolute path of the directory containing the SKILL.md you just read; the Bash tool's cwd is the user's project, not the skill dir):
 
 ```bash
-SKILL_DIR="<absolute path of this skill's directory>"
-PYTHON_BIN=""
+SKILL_DIR="<absolute path of this skill's directory>";
+PYTHON_BIN="";
 for candidate in python3 python py; do
   if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c '' >/dev/null 2>&1; then
-    PYTHON_BIN="$candidate"
-    break
-  fi
-done
+    PYTHON_BIN="$candidate";
+    break;
+  fi;
+done;
 if [ -n "$PYTHON_BIN" ]; then
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/repo-profile-cache.py" get
+  "$PYTHON_BIN" "$SKILL_DIR/scripts/local/repo-profile-cache.py" get;
 else
-  printf 'NO-CACHE\n'
-fi
+  printf 'NO-CACHE\n';
+fi;
 ```
 
 `get` prints exactly one of:
@@ -58,16 +58,16 @@ fi
 - `HIT` then the profile JSON on the following lines → load it as the agnostic profile; skip derivation.
 - `MISS` then a write-path on the next line → dispatch the `repo-profiler` persona to derive the profile, write its JSON output to a file, then persist it. This `put` runs after the profiler, so it is a **separate Bash-tool call** from the `get` above — shell variables do not persist between calls, so **re-set `SKILL_DIR` in the same command**:
   ```bash
-  SKILL_DIR="<absolute path of this skill's directory>"
-  PYTHON_BIN=""
+  SKILL_DIR="<absolute path of this skill's directory>";
+  PYTHON_BIN="";
   for candidate in python3 python py; do
     if command -v "$candidate" >/dev/null 2>&1 && "$candidate" -c '' >/dev/null 2>&1; then
-      PYTHON_BIN="$candidate"
-      break
-    fi
-  done
-  [ -n "$PYTHON_BIN" ] || { printf 'NO-CACHE\n'; exit 0; }
-  "$PYTHON_BIN" "$SKILL_DIR/scripts/repo-profile-cache.py" put <profile-json-file>
+      PYTHON_BIN="$candidate";
+      break;
+    fi;
+  done;
+  [ -n "$PYTHON_BIN" ] || { printf 'NO-CACHE\n'; exit 0; };
+  "$PYTHON_BIN" "$SKILL_DIR/scripts/local/repo-profile-cache.py" put <profile-json-file>;
   ```
 - `NO-CACHE` → no git repo or no writable cache. Derive the profile fresh for this run and **skip** `put` (nothing to persist).
 
@@ -75,7 +75,7 @@ In all three cases, after the agnostic profile is in hand, run **this skill's qu
 
 ## Freshness (delta-aware)
 
-A cached entry is a `HIT` only when, at the current `HEAD`, its `profile_schema_version` matches and **no profile-input path** is dirty or newly-added. Freshness is checked with `git status --porcelain --untracked-files=all`, so untracked (`??`) new inputs invalidate too. The profile-input set is a conservative **superset** of every file the schema derives from — dependency manifests + lockfiles (any depth), license, root instruction/doc files, `CONCEPTS.md`/`STRATEGY.md`, topology sources (`Dockerfile`, `.github/workflows/`, `.cursor/rules`). A dirty source file, `docs/plans/*`, or other non-input path does **not** invalidate. Completeness of this set is the cardinal-rule safety requirement: over-invalidating costs a re-derive; under-invalidating would serve a stale profile.
+A cached entry is a `HIT` only when, at the current `HEAD`, its `profile_schema_version` matches and **no profile-input path** is dirty or newly-added. Freshness is checked with `git status --porcelain --untracked-files=all`, so untracked (`??`) new inputs invalidate too. The profile-input set is a conservative **superset** of every file the schema derives from — dependency manifests + lockfiles (any depth), license, root instruction/doc files, `CONCEPTS.md`/`STRATEGY.md`, topology sources (`Dockerfile`, `.github/workflows/`, `.cursor/rules`). A dirty source file, `<root>/plans/*`, or other non-input path does **not** invalidate. Completeness of this set is the cardinal-rule safety requirement: over-invalidating costs a re-derive; under-invalidating would serve a stale profile.
 
 ## Degradation
 
