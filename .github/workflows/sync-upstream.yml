@@ -49,11 +49,15 @@ jobs:
           git -C "$RUNNER_TEMP/official" checkout -q --detach "$TAG"
           bun run sync:upstream -- --apply --upstream "$RUNNER_TEMP/official"
           bun install --frozen-lockfile
-          bun run release:validate
-          bun run test
-          bun run typecheck
           git add -u
           git commit -m "chore(sync): integrate $TAG"
+          bun run release:validate
+          validator=$(bun -e 'const ci = Bun.YAML.parse(await Bun.file(".github/workflows/ci.yml").text()); console.log(ci.jobs.test.env.CLAUDE_CODE_VERSION)')
+          [[ "$validator" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install --global --prefix "$RUNNER_TEMP/validator" "@anthropic-ai/claude-code@$validator"
+          PATH="$RUNNER_TEMP/validator/bin:$PATH" bun run plugin:validate
+          bun run typecheck
+          bun run test
           existing=$(git ls-remote --heads origin "$BRANCH")
           if [ -n "$existing" ]; then
             git fetch origin "refs/heads/$BRANCH"
