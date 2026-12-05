@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { readFileSync, readdirSync } from "fs"
+import { readFileSync } from "fs"
 import path from "path"
 
 // ce-proof's body was cut to fit Codex's 8000-byte skill prompt budget, with the
@@ -11,8 +11,8 @@ const SKILL_DIR = path.join(import.meta.dir, "..", "..", "skills", "ce-proof")
 const body = readFileSync(path.join(SKILL_DIR, "SKILL.md"), "utf8")
 const corpus = [
   body,
-  ...readdirSync(path.join(SKILL_DIR, "references")).map((f) =>
-    readFileSync(path.join(SKILL_DIR, "references", f), "utf8"),
+  ...Array.from(new Bun.Glob("references/**/*.md").scanSync({ cwd: SKILL_DIR, onlyFiles: true }),
+    (file) => readFileSync(path.join(SKILL_DIR, file), "utf8"),
   ),
 ].join("\n")
 
