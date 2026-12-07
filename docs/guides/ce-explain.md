@@ -48,6 +48,8 @@ A local artifact is delivered with a summary and its path. There is no mandatory
 
 ## In a workflow
 
+The personal Android adaptation can use an available `archify` skill when architecture, sequence, or state diagrams help explain the evidence. If that skill is unavailable, the explanation continues with prose or diagrams the host supports. Diagram generation returns to `ce-explain` for the grounded explanation and delivery.
+
 `ce-brainstorm` and `ce-pov` can use `ce-explain` when an unresolved behavior or rationale question materially affects their work. `ce-plan` uses it before a Standard or Deep choice that depends on existing behavior or on a rationale the research did not establish. The skill reuses existing research when it is sufficient. The caller gets evidence, constraints, and unanswered questions, then continues under its own authority. No return flag is required.
 
 `ce-commit-push-pr` continues composing its own `New concepts` section and offering `ce-explain` for deeper learning. This skill can also supply an explanation for a surrounding document without taking over placement or publication.
