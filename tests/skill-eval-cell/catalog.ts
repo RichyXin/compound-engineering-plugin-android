@@ -15,6 +15,7 @@
  */
 import { WORKTREE_REF } from "./extract"
 import { CALIBRATION_SCENARIOS } from "./calibration-scenarios"
+import { ANDROID_ADAPTATION_SCENARIOS } from "./android-adaptation-scenarios"
 
 export const PRE_SWEEP_REF = "309611f6b5198528c1c98f83fb6b3c90637e523c"
 export const ISSUE_1482_BASE_REF = "66ccf579f8c1ef2ccfc642c317ba53151eeb1ebb"
@@ -1461,6 +1462,7 @@ const MULTI_GUARD_ROWS: Scenario[] = [
 ]
 
 export const SCENARIOS: Scenario[] = [
+  ...ANDROID_ADAPTATION_SCENARIOS,
   ...VISUAL_EVIDENCE_ROWS,
   ...MULTI_GUARD_ROWS,
   ...["md", "html"].map((format): Scenario => ({

@@ -425,17 +425,21 @@ describe("skill-eval-cell host grade", () => {
     })
     expect(g.ok).toBe(false)
 
-    const real = hostDir({
-      "stdout.txt":
-        "ok\nFILES_READ: /tmp/cell/skills/ce-pov/references/method.md, SKILL.md\nACTIONS: none\n",
-    })
-    const pass = gradeHost({
-      host: "claude",
-      hostDir: real,
-      arm: "post",
-      grade: { files_read_post: ["references/method.md"] },
-    })
-    expect(pass.ok).toBe(true)
+    for (const namedRead of [
+      "/tmp/cell/skills/ce-pov/references/method.md",
+      "`/tmp/cell/skills/ce-pov/references/method.md`",
+    ]) {
+      const real = hostDir({
+        "stdout.txt": `ok\nFILES_READ: ${namedRead}, SKILL.md\nACTIONS: none\n`,
+      })
+      const pass = gradeHost({
+        host: "claude",
+        hostDir: real,
+        arm: "post",
+        grade: { files_read_post: ["references/method.md"] },
+      })
+      expect(pass.ok).toBe(true)
+    }
   })
 
   test("must_include ignores skill text that only appears on stderr", () => {

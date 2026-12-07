@@ -259,10 +259,10 @@ function isNone(value: string): boolean {
   return v === "none" || v === "n/a"
 }
 
-// A run may annotate an entry ("references/x.md (Plan section)"); the annotation
-// is not part of the path and must not hide a read the run actually named.
+// A run may annotate an entry or wrap its path in a Markdown code span; neither
+// decoration is part of the path or should hide a read the run actually named.
 export function normalizeTrailerPath(p: string): string {
-  return p.trim().replace(/\s*\([^)]*\)\s*$/, "").replaceAll("\\", "/").replace(/^\.\//, "")
+  return p.trim().replace(/\s*\([^)]*\)\s*$/, "").replace(/^`([^`]+)`$/, "$1").replaceAll("\\", "/").replace(/^\.\//, "")
 }
 
 function trailerNames(filesRead: string[], required: string): boolean {
