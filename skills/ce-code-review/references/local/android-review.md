@@ -10,14 +10,15 @@
 
 ## Java style gate
 
-Stage 1 已确定 diff 后，若变更包含 `*.java`，在进入意图分析和 reviewer 派发前运行：
+Stage 1 确定范围后，在评审分流或派发 reviewer 前检查本次新增、修改的 Java。该步骤也可由提交和推送技能独立调用。脚本位于本 skill 的 `scripts/local/java_check_style/diff-checkstyle.sh`，使用自带的 MegaOS 配置；若项目指定了不同的规则文件，用 `--config` 指向该文件。按实际审查对象选择输入：
 
-```bash
-SKILL_DIR="<刚读取的 ce-code-review 目录绝对路径>"
-bash "$SKILL_DIR/scripts/local/java_check_style/diff-checkstyle.sh" -m -d "<被审源码仓库绝对路径>"
-```
+| 审查对象 | 脚本参数 |
+| --- | --- |
+| 工作区当前内容（含未跟踪 Java） | `-d "$REPO" -m` |
+| 本次暂存的提交组 | `-d "$REPO" --staged -- "${commit_paths[@]}"` |
+| 已提交的 diff 或 Gerrit 补丁 | `-d "$REPO" --range "$BASE_SHA" "$TIP_SHA"` |
 
-脚本从自身目录加载 `megaos-java-checks.xml`。返回非零或报告 style violation 时，立即返回 style gate 失败及文件证据，不继续派发 reviewer。Kotlin、C/C++、JNI、Gradle、Soong、XML、资源和脚本变更不触发这道 gate。
+记录模式、范围和退出码。`SKIP` 表示该范围没有可检查的 Java 文件；若预期有 Java，重新核对范围。非零时报告脚本错误或违规文件、行号和规则，停止后续评审。纯 Kotlin／资源变更无需执行 Java 检查。
 
 ## Android 风险覆盖
 

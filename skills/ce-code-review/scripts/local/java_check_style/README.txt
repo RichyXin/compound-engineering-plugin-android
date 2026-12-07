@@ -21,25 +21,15 @@ review demand.
 
 Scripts to execute the diff checkstyle for specific git directory.
 
-Two modes:
-  -n head_depth   检查最近 N 次提交（HEAD~(N)..HEAD）的新增/修改代码（仅检查 diff 行）
-  -m              检查当前工作区（含暂存区）未提交修改的 Java 文件；因 diff-checkstyle
-                  不支持 working tree 增量 diff，该模式按完整文件检查
+Run with Bash, Python 3, Git and Java. Select the exact inputs:
+  -m                 working-tree contents vs HEAD, including untracked, non-ignored Java
+  --staged           index contents vs HEAD (including the first commit)
+  --range BASE TIP   exact committed snapshots; use EMPTY for the first commit's parent
+  -n N               shorthand for --range HEAD~N HEAD
 
-Compatibility:
-  The script is compatible with macOS's system Bash 3.2. Do not replace the
-  file collection loop with Bash 4+ builtins such as mapfile/readarray.
-
-Examples:
-
-  # 检查最近 3 次提交
-  ./diff-checkstyle.sh -n 3 -d /path/to/git/repo
-
-  # 检查当前未提交的修改（staged + unstaged，按完整文件检查）
-  ./diff-checkstyle.sh -m -d /path/to/git/repo
-
-Return value:
-  0  - no failed checks or no Java files to check
-  1  - checkstyle found violations or the checker failed
-
-If you want to silent some rules, use annotation like @SuppressWarnings({"RegexpSinglelineJava"})
+Pass -d <repo> and optionally -- <literal repo-relative paths> to restrict the group.
+--config <xml> selects a project Checkstyle config; supporting XML resolves beside it.
+All modes scan changed Java lines with the diff checker. The checker sees temporary
+before/after files, so unstaged edits cannot replace a staged or committed version.
+Exit 0 prints PASS for a checked range or SKIP for no changed Java files.
+Violations, invalid revisions or checker errors return nonzero.

@@ -90,6 +90,10 @@ When a PR changes rendered UI that a reviewer would judge by looking, the skill 
 
 ### Project publishing requirements
 
+For the personal Android Gerrit path, Java style is checked on each candidate patch's parent-to-commit diff before push, including amended commits. A clean working tree or a later fix does not substitute for checking an earlier patch. Root commits use an empty-tree baseline. This is separate from the staged-byte check that `ce-commit` performs before creating a Java commit.
+
+The local Jira delivery contract owns the default five-line Bugfix and Task comment formats and their read-back validation. Task comments retain the literal `验证情况: PASS` protocol line and put actual validation evidence in `验证结果:`. The expected verification date is the user's local delivery date plus two calendar days. A user's explicitly authorized format changes are checked against that authorization; the other evidence and delivery checks still apply.
+
 Before pushing, the skill enforces the project's applicable pre-push and review-ready requirements. It does not impose a universal full-suite policy. Successful earlier checks can satisfy the gate while their inputs and relevant environment remain unchanged; a new commit ID alone does not require a rerun. Evidence must still apply to the exact state being published, including commit metadata when a check depends on it. Missing or failing required checks stop publication. Output formatting must preserve the check's actual exit status, and the gate is evaluated before the publish call.
 
 ### Named-file commits, then a branch decision tree

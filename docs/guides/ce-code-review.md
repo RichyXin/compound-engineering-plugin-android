@@ -102,6 +102,8 @@ Every run also leaves a stage log and a `cost` block in its run directory's `met
 
 ## Repo-owned review criteria
 
+The personal Android adaptation runs Checkstyle before review routing for changed Java. It selects the working tree, exact staged group, or committed base/tip snapshots to match the review subject, and checks changed lines with the bundled MegaOS rules or the project's explicit rules. Working-tree checks include non-ignored untracked Java. Errors or violations stop review; a Java-free scope is reported as `SKIP` rather than a successful Java check.
+
 Everything else the skill checks ships with the plugin. This is the part you own.
 
 Put a `CODING_STANDARDS.md` in your repository, write the rules your team actually cares about, and the review enforces them. A finding from that file cites the rule it broke, so it arrives as "this violates the rule you wrote" rather than someone's taste.

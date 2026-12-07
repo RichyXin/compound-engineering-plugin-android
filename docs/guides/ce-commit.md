@@ -104,6 +104,10 @@ Skip it when:
 
 ## Chain Position
 
+### Personal Android adaptation
+
+Android commits that add or modify Java run Checkstyle against the exact staged bytes for the named commit group before creating the commit. The checker belongs to `ce-code-review`; project-specific rules override its bundled MegaOS rules. A failed or unavailable check, or an unexpected Java-free result, stops the commit. Partial staging must remain intact. Later publication checks the final committed patches separately.
+
 `ce-commit` is on-demand. It is not a required pipeline stage.
 
 ```text

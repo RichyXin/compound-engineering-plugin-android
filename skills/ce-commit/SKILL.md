@@ -4,7 +4,7 @@ description: Create a git commit with a clear, value-communicating message. Use 
 ---
 
 <!-- ce-local:start skill=ce-commit id=android-workflow anchor=frontmatter-end lang=zh-CN -->
-Android 提交进入消息生成前读取 `references/local/android-commit.md`；它补充 Jira、Task/Bugfix 和设备证据约束。提交只作用于本地 Git；Gerrit push、reviewer 和 Jira comment 交给 `ce-commit-push-pr`。
+Android 提交进入消息生成前读取 `references/local/android-commit.md`；其中规定 Java 变更暂存后的 Checkstyle、Jira、Task/Bugfix 和设备证据要求。提交只作用于本地 Git；Gerrit push、reviewer 和 Jira comment 交给 `ce-commit-push-pr`。
 <!-- ce-local:end skill=ce-commit id=android-workflow -->
 
 # Git Commit
